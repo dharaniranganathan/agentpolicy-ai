@@ -78,6 +78,7 @@
 <a class="{{ request()->routeIs('team.*') ? 'active' : '' }}" href="{{ route('team.index') }}">Team & access</a>
 @endif
 <a class="{{ request()->routeIs('insights.*') ? 'active' : '' }}" href="{{ route('insights.index') }}">Business insights</a>
+<a class="{{ request()->routeIs('voice-notes.*') ? 'active' : '' }}" href="{{ route('voice-notes.index') }}">AI Voice-to-CRM</a>
 <a class="{{ request()->routeIs('assistant.*') ? 'active' : '' }}" href="{{ route('assistant.index') }}">AI Assistant</a>
 <a class="{{ request()->routeIs('notifications.*') ? 'active' : '' }}" href="{{ route('notifications.index') }}">Notifications <span class="badge">{{ auth()->user()->unreadNotifications()->count() }} unread</span></a>
 <form method="post" action="{{ route('locale.update', auth()->user()->locale === 'ta' ? 'en' : 'ta') }}">@csrf<button type="submit">{{ auth()->user()->locale === 'ta' ? 'Switch to English' : 'தமிழ்' }}</button></form>
