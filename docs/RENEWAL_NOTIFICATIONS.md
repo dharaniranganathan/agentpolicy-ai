@@ -1,6 +1,6 @@
 # Policy renewal reminders
 
-AgentPolicy AI creates in-app reminders for agency users when an active policy is approaching renewal.
+AgentPolicy AI creates in-app and email reminders for agency users when an active policy is approaching renewal.
 
 ## Reminder windows
 
