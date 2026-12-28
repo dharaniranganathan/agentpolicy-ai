@@ -18,6 +18,7 @@ class InsuranceAssistantController extends Controller
     {
         $validated = $request->validate([
             'question' => ['required', 'string', 'min:3', 'max:1000'],
+            'ai_consent' => ['accepted'],
         ]);
 
         try {
