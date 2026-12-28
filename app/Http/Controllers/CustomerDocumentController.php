@@ -1,20 +1,18 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Customer;
-use App\\Models\\CustomerDocument;
-use App\\Services\\EncryptedPrivateFile;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\Validation\\Rule;
+use App\Models\Customer;
+use App\Models\CustomerDocument;
+use App\Services\EncryptedPrivateFile;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CustomerDocumentController extends Controller
 {
     public function store(Request $request, Customer $customer, EncryptedPrivateFile $files)
     {
         $this->ensureCustomerAccess($request, $customer);
-
         $data = $request->validate([
             'title' => 'required|string|max:150',
             'category' => ['required', Rule::in(['kyc', 'policy', 'premium_receipt', 'proposal', 'renewal', 'claim', 'other'])],
@@ -24,7 +22,6 @@ class CustomerDocumentController extends Controller
 
         $file = $request->file('document');
         $path = $files->store($file, 'customer-documents/' . $request->user()->agency_id . '/' . $customer->id);
-
         $customer->documents()->create([
             'agency_id' => $request->user()->agency_id,
             'policy_id' => $data['policy_id'] ?? null,
@@ -45,13 +42,10 @@ class CustomerDocumentController extends Controller
         $this->ensureCustomerAccess($request, $customer);
         abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
         abort_unless($files->exists($document->file_path), 404);
-
         $payload = $files->read($document->file_path);
 
         return response()->streamDownload(
-            static function () use ($payload): void {
-                echo $payload['contents'];
-            },
+            static function () use ($payload): void { echo $payload['contents']; },
             $document->original_name,
             [
                 'Content-Type' => $document->mime_type ?: $payload['mime_type'],
@@ -65,7 +59,6 @@ class CustomerDocumentController extends Controller
     {
         $this->ensureCustomerAccess($request, $customer);
         abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
-
         $files->delete($document->file_path);
         $document->delete();
 
