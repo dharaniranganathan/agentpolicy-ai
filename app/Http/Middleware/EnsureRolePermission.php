@@ -11,8 +11,8 @@ class EnsureRolePermission
     private const ROLES = ['owner', 'admin', 'agent', 'accountant', 'viewer'];
     private const PERMISSIONS = [
         'owner' => ['*'],
-        'admin' => ['dashboard.view', 'service-requests.*', 'claims.*', 'leads.*', 'messages.*', 'reports.view', 'reports.manage', 'insights.view', 'customers.*', 'policies.*', 'followups.*', 'insurers.*', 'products.*', 'master-data.view', 'master-data.manage', 'commissions.view', 'commissions.manage', 'payments.view', 'payments.manage', 'accounting.view', 'accounting.manage', 'assistant.use', 'notifications.view', 'team.view', 'team.manage'],
-        'agent' => ['dashboard.view', 'service-requests.view', 'service-requests.manage', 'claims.view', 'claims.manage', 'leads.*', 'messages.view', 'messages.manage', 'insights.view', 'customers.view', 'customers.manage', 'policies.view', 'policies.manage', 'followups.*', 'insurers.view', 'products.view', 'commissions.view', 'payments.view', 'payments.manage', 'assistant.use', 'notifications.view'],
+        'admin' => ['dashboard.view', 'service-requests.*', 'claims.*', 'leads.*', 'messages.*', 'reports.view', 'reports.manage', 'insights.view', 'customers.*', 'policies.*', 'followups.*', 'insurers.*', 'products.*', 'master-data.view', 'master-data.manage', 'commissions.view', 'commissions.manage', 'payments.view', 'payments.manage', 'accounting.view', 'accounting.manage', 'assistant.use', 'voice-notes.*', 'notifications.view', 'team.view', 'team.manage'],
+        'agent' => ['dashboard.view', 'service-requests.view', 'service-requests.manage', 'claims.view', 'claims.manage', 'leads.*', 'messages.view', 'messages.manage', 'insights.view', 'customers.view', 'customers.manage', 'policies.view', 'policies.manage', 'followups.*', 'insurers.view', 'products.view', 'commissions.view', 'payments.view', 'payments.manage', 'assistant.use', 'voice-notes.*', 'notifications.view'],
         'accountant' => ['dashboard.view', 'claims.view', 'leads.view', 'service-requests.view', 'reports.*', 'insights.view', 'customers.view', 'policies.view', 'insurers.view', 'products.view', 'commissions.*', 'payments.*', 'accounting.*', 'notifications.view'],
         'viewer' => ['dashboard.view', 'service-requests.view', 'claims.view', 'leads.view', 'messages.view', 'reports.view', 'insights.view', 'customers.view', 'policies.view', 'followups.view', 'insurers.view', 'products.view', 'master-data.view', 'commissions.view', 'payments.view', 'accounting.view', 'notifications.view'],
     ];
@@ -41,7 +41,7 @@ class EnsureRolePermission
         if (str_starts_with($name, 'service-requests.')) return $name === 'service-requests.index' ? 'service-requests.view' : 'service-requests.manage';
         if (str_starts_with($name, 'team.')) return $name === 'team.index' ? 'team.view' : 'team.manage';
         if (str_starts_with($name, 'master-data.')) return $name === 'master-data.import' ? 'master-data.manage' : 'master-data.view';
-        if (str_starts_with($name, 'assistant.')) return 'assistant.use';
+        if (str_starts_with($name, 'assistant.') || str_starts_with($name, 'voice-notes.')) return 'assistant.use';
         if (str_starts_with($name, 'notifications.')) return 'notifications.view';
         foreach (['customers', 'policies', 'followups', 'insurers', 'products', 'commissions', 'payments', 'accounting'] as $resource) {
             if (! str_starts_with($name, $resource.'.')) continue;
