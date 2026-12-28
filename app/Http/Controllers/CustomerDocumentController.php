@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\\Http\\Controllers;
 
-use App\Models\Customer;
-use App\Models\CustomerDocument;
-use App\Models\Policy;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
+use App\\Models\\Customer;
+use App\\Models\\CustomerDocument;
+use App\\Services\\EncryptedPrivateFile;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Facades\\Storage;
+use Illuminate\\Validation\\Rule;
 
 class CustomerDocumentController extends Controller
 {
-    public function store(Request $request, Customer $customer)
+    public function store(Request $request, Customer $customer, EncryptedPrivateFile $files)
     {
         $this->ensureCustomerAccess($request, $customer);
 
@@ -23,7 +23,7 @@ class CustomerDocumentController extends Controller
         ]);
 
         $file = $request->file('document');
-        $path = $file->store('customer-documents/' . $request->user()->agency_id . '/' . $customer->id, 'local');
+        $path = $files->store($file, 'customer-documents/' . $request->user()->agency_id . '/' . $customer->id);
 
         $customer->documents()->create([
             'agency_id' => $request->user()->agency_id,
@@ -40,21 +40,33 @@ class CustomerDocumentController extends Controller
         return back()->with('success', 'Document uploaded securely.');
     }
 
-    public function download(Request $request, Customer $customer, CustomerDocument $document)
+    public function download(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files)
     {
         $this->ensureCustomerAccess($request, $customer);
         abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
-        abort_unless(Storage::disk('local')->exists($document->file_path), 404);
+        abort_unless($files->exists($document->file_path), 404);
 
-        return Storage::disk('local')->download($document->file_path, $document->original_name);
+        $payload = $files->read($document->file_path);
+
+        return response()->streamDownload(
+            static function () use ($payload): void {
+                echo $payload['contents'];
+            },
+            $document->original_name,
+            [
+                'Content-Type' => $document->mime_type ?: $payload['mime_type'],
+                'X-Content-Type-Options' => 'nosniff',
+                'Cache-Control' => 'private, no-store',
+            ]
+        );
     }
 
-    public function destroy(Request $request, Customer $customer, CustomerDocument $document)
+    public function destroy(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files)
     {
         $this->ensureCustomerAccess($request, $customer);
         abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
 
-        Storage::disk('local')->delete($document->file_path);
+        $files->delete($document->file_path);
         $document->delete();
 
         return back()->with('success', 'Document deleted.');
