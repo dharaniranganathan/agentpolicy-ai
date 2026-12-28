@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\BusinessSuiteController;
+use App\Http\Controllers\CustomerPortalController;
+use App\Http\Middleware\EnsureCustomerPortal;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerDocumentController;
