@@ -1,13 +1,13 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Customer;
-use App\\Models\\Insurer;
-use App\\Models\\Policy;
-use App\\Models\\Product;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
+use App\Models\Customer;
+use App\Models\Insurer;
+use App\Models\Policy;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PolicyController extends Controller
 {
