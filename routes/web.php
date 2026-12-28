@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\InsurerController;
@@ -24,6 +25,10 @@ Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->nam
 Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::get('/dashboard',DashboardController::class)->name('dashboard');
     Route::get('/payments',[PaymentController::class,'index'])->name('payments.index');
+    Route::get('/commissions',[CommissionController::class,'index'])->name('commissions.index');
+    Route::post('/commissions/rules',[CommissionController::class,'storeRule'])->name('commissions.rules.store');
+    Route::post('/commissions/generate',[CommissionController::class,'generate'])->name('commissions.generate');
+    Route::post('/commissions/{entry}/received',[CommissionController::class,'recordReceived'])->name('commissions.received');
     Route::post('/payments',[PaymentController::class,'store'])->name('payments.store');
     Route::post('/payments/{payment}/mark-paid',[PaymentController::class,'markPaid'])->name('payments.mark-paid');
     Route::resource('customers',CustomerController::class)->except(['show']);
