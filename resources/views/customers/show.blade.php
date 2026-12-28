@@ -15,6 +15,7 @@
         @endif
         <div><h2 style="margin:0">{{ $customer->name }}</h2><p class="muted">{{ $customer->phone ?: 'No phone number' }} · {{ $customer->email ?: 'No email' }}</p><p class="muted">Customer since {{ $customer->created_at->format('d M Y') }}</p></div>
     </div>
+    <p class="muted">Assigned agent: <strong>{{ $customer->assignedAgent?->name ?: 'Unassigned' }}</strong></p>
     <div class="grid2" style="margin-top:20px">
         <div><strong>Date of birth</strong><p>{{ $customer->date_of_birth?->format('d M Y') ?: '—' }}</p></div>
         <div><strong>Address</strong><p>{{ $customer->address ?: '—' }}</p></div>
