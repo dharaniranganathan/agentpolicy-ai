@@ -95,7 +95,8 @@ class BusinessSuiteController extends Controller {
    'followups'=>DB::table('follow_ups')->where('agency_id',$a)->whereNull('completed_at')->where('due_at','<',now())->count(),
    'commission'=>DB::table('commission_entries')->where('agency_id',$a)->sum(DB::raw('expected_amount-received_amount')),
    'income'=>DB::table('cashbook_entries')->where('agency_id',$a)->where('entry_type','income')->sum('amount'),
-   'expenses'=>DB::table('cashbook_entries')->where('agency_id',$a)->where('entry_type','expense')->sum('amount'),\n   'agent_payouts'=>DB::table('commission_payouts')->where('agency_id',$a)->sum('amount'),
+   'expenses'=>DB::table('cashbook_entries')->where('agency_id',$a)->where('entry_type','expense')->sum('amount'),
+   'agent_payouts'=>DB::table('commission_payouts')->where('agency_id',$a)->sum('amount'),
   ];
   return view('suite.insights',compact('monthly','avg','stats'));
  }
