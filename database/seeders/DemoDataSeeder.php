@@ -75,7 +75,7 @@ class DemoDataSeeder extends Seeder
             foreach ($insurerSpecs as $spec) {
                 $insurers[$spec['name']] = Insurer::updateOrCreate(
                     ['agency_id' => $agency->id, 'name' => $spec['name']],
-                    array_merge($spec, ['agency_id' => $agency->id])
+                    array_merge($spec, ['agency_id' => $agency->id, 'assigned_agent_id' => $agent->id])
                 );
             }
 
@@ -127,7 +127,7 @@ class DemoDataSeeder extends Seeder
                 $policy = Policy::updateOrCreate(
                     ['agency_id' => $agency->id, 'policy_number' => $spec['number']],
                     [
-                        'customer_id' => $customers[$spec['customer']]->id,
+                        'customer_id' => $customers[$spec['customer']]->id,\n                        'assigned_agent_id' => $agent->id,
                         'insurer_id' => $insurers[$spec['insurer']]->id,
                         'product_id' => $products[$spec['product']]->id,
                         'premium_amount' => $spec['premium'],
