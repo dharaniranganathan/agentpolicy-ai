@@ -14,7 +14,8 @@ class DashboardController extends Controller
         $today = now()->startOfDay();
         return view('dashboard', [
             'activePolicies' => Policy::where('agency_id',$agencyId)->where('status','active')->count(),
-            'renewalsCount' => Policy::where('agency_id',$agencyId)->whereBetween('renewal_date',[$today,$today->copy()->addDays(30)])->count(),\n            'renewals' => Policy::with(['customer','insurer'])->where('agency_id',$agencyId)->whereBetween('renewal_date',[$today,$today->copy()->addDays(30)])->orderBy('renewal_date')->limit(8)->get(),
+            'renewalsCount' => Policy::where('agency_id',$agencyId)->whereBetween('renewal_date',[$today,$today->copy()->addDays(30)])->count(),
+            'renewals' => Policy::with(['customer','insurer'])->where('agency_id',$agencyId)->whereBetween('renewal_date',[$today,$today->copy()->addDays(30)])->orderBy('renewal_date')->limit(8)->get(),
             'overdueFollowUps' => FollowUp::where('agency_id',$agencyId)->whereNull('completed_at')->where('due_at','<',now())->count(),
             'upcomingFollowUps' => FollowUp::with('customer')->where('agency_id',$agencyId)->whereNull('completed_at')->orderBy('due_at')->limit(8)->get(),
         ]);
