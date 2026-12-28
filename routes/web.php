@@ -5,7 +5,7 @@ use App\\Http\\Controllers\\CustomerController;
 use App\\Http\\Controllers\\DashboardController;
 use App\\Http\\Controllers\\FollowUpController;
 use App\\Http\\Controllers\\InsurerController;
-use App\\Http\\Controllers\\PolicyController;\nuse App\\Http\\Controllers\\PolicyAiController;
+use App\\Http\\Controllers\\PolicyController;\nuse App\\Http\\Controllers\\PaymentController;\nuse App\\Http\\Controllers\\PolicyAiController;
 use App\\Http\\Controllers\\ProductController;
 use App\\Http\\Middleware\\EnsureAgency;
 use Illuminate\\Support\\Facades\\Route;
@@ -20,7 +20,7 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
 
 Route::middleware(['auth',EnsureAgency::class])->group(function () {
-    Route::get('/dashboard',DashboardController::class)->name('dashboard');
+    Route::get('/dashboard',DashboardController::class)->name('dashboard');\n    Route::get('/payments',[PaymentController::class,'index'])->name('payments.index');\n    Route::post('/payments',[PaymentController::class,'store'])->name('payments.store');\n    Route::post('/payments/{payment}/mark-paid',[PaymentController::class,'markPaid'])->name('payments.mark-paid');
     Route::resource('customers',CustomerController::class)->except(['show']);
     Route::resource('insurers',InsurerController::class)->except(['show']);
     Route::resource('products',ProductController::class)->except(['show']);
