@@ -33,7 +33,7 @@ Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');
     Route::post('/notifications/read-all',[NotificationController::class,'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read',[NotificationController::class,'markRead'])->name('notifications.read');
-    Route::get('/payments',[PaymentController::class,'index'])->name('payments.index');
+    Route::get('/master-data',[MasterDataController::class,'index'])->name('master-data.index');\n    Route::post('/master-data/import',[MasterDataController::class,'import'])->middleware('throttle:10,1')->name('master-data.import');\n    Route::get('/master-data/export/{type}',[MasterDataController::class,'export'])->name('master-data.export');\n    Route::get('/payments',[PaymentController::class,'index'])->name('payments.index');
     Route::get('/commissions',[CommissionController::class,'index'])->name('commissions.index');
     Route::get('/accounting',[AccountingController::class,'index'])->name('accounting.index');
     Route::post('/accounting',[AccountingController::class,'store'])->name('accounting.store');
