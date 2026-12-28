@@ -14,7 +14,7 @@
       "onAutoForward": "notify"
     }
   },
-  "postCreateCommand": "php -v && composer --version && node --version && git --version",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [
