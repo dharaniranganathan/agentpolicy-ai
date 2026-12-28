@@ -1,22 +1,17 @@
 <?php
 
-namespace App\\Services;
+namespace App\Services;
 
-use Illuminate\\Http\\UploadedFile;
-use Illuminate\\Support\\Facades\\Crypt;
-use Illuminate\\Support\\Facades\\Storage;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 class EncryptedPrivateFile
 {
-    /**
-     * Encrypt the complete file payload with Laravel's APP_KEY before writing it.
-     * The encrypted envelope also preserves the original MIME type for private previews.
-     */
     public function store(UploadedFile $file, string $directory, string $disk = 'local'): string
     {
         $contents = file_get_contents($file->getRealPath());
-
         if ($contents === false) {
             throw new RuntimeException('Unable to read uploaded file.');
         }
@@ -32,12 +27,7 @@ class EncryptedPrivateFile
         return $path;
     }
 
-    /**
-     * Return the decrypted bytes and original MIME type. Decryption failures
-     * intentionally fail closed; ciphertext is never served as a file.
-     *
-     * @return array{contents: string, mime_type: string}
-     */
+    /** @return array{contents: string, mime_type: string} */
     public function read(string $path, string $disk = 'local'): array
     {
         $ciphertext = Storage::disk($disk)->get($path);
