@@ -1,22 +1,22 @@
 <?php
 
-namespace Database\\Seeders;
+namespace Database\Seeders;
 
-use App\\Models\\Agency;
-use App\\Models\\CashbookEntry;
-use App\\Models\\CollectionTransaction;
-use App\\Models\\CommissionEntry;
-use App\\Models\\CommissionRule;
-use App\\Models\\Customer;
-use App\\Models\\FollowUp;
-use App\\Models\\Insurer;
-use App\\Models\\Policy;
-use App\\Models\\PremiumPayment;
-use App\\Models\\Product;
-use App\\Models\\User;
-use Illuminate\\Database\\Seeder;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Facades\\Hash;
+use App\Models\Agency;
+use App\Models\CashbookEntry;
+use App\Models\CollectionTransaction;
+use App\Models\CommissionEntry;
+use App\Models\CommissionRule;
+use App\Models\Customer;
+use App\Models\FollowUp;
+use App\Models\Insurer;
+use App\Models\Policy;
+use App\Models\PremiumPayment;
+use App\Models\Product;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class DemoDataSeeder extends Seeder
 {
