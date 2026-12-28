@@ -32,15 +32,23 @@ A responsive insurance-agent CRM starter for independent agents and small agenci
 
 5. Open the forwarded port 8000 and create your agency account.
 
-## Optional AI configuration
-AI is off by default. To enable the opt-in policy summary, configure these environment variables in the Codespace (never commit real secrets):
+## Optional AI configuration (Groq free tier)
 
-- `AGENTPOLICY_AI_ENABLED=true`
-- `AGENTPOLICY_AI_API_KEY=your-provider-key`
-- `AGENTPOLICY_AI_BASE_URL=https://api.openai.com/v1`
-- `AGENTPOLICY_AI_MODEL=gpt-4o-mini`
+The AI assistant is configured to use Groq's OpenAI-compatible API by default. Groq offers a free, rate-limited API tier; quotas and model availability can change. The default model is `openai/gpt-oss-20b`.
 
-Each summary requires the agent to tick an explicit consent checkbox. Only limited policy fields are sent; the feature is an explanatory aid, not a coverage determination or financial recommendation.
+1. Create an account at [Groq Console](https://console.groq.com/) and generate an API key.
+2. Add the following values to your private local `.env` file or deployment environment. Never commit the key or paste it into chat.
+
+   ```dotenv
+   AGENTPOLICY_AI_ENABLED=true
+   AGENTPOLICY_AI_API_KEY=your-groq-api-key
+   AGENTPOLICY_AI_BASE_URL=https://api.groq.com/openai/v1
+   AGENTPOLICY_AI_MODEL=openai/gpt-oss-20b
+   ```
+
+3. Run `php artisan config:clear` and restart the app.
+
+The application remains disabled until both the enable flag and API key are configured. Every assistant request requires an explicit consent checkbox. The agent's typed question and agency-level aggregate figures are sent to Groq; customer names, contact details, policy numbers, uploaded documents and CRM free-text notes are not automatically included. Never type personal customer data into the AI question. Free-tier rate limits apply. The assistant is not a coverage determination, legal/tax opinion or financial recommendation.
 
 ## Architecture and security
 - Laravel controllers validate input; agency ownership is checked on record access.

@@ -31,6 +31,7 @@
 <a class="{{ request()->routeIs('insurers.*') ? 'active' : '' }}" href="{{ route('insurers.index') }}">{{ __('ui.insurers') }}</a>
 <a class="{{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">{{ __('ui.products') }}</a>
 <a class="{{ request()->routeIs('followups.*') ? 'active' : '' }}" href="{{ route('followups.index') }}">{{ __('ui.followups') }}</a>
+<a class="{{ request()->routeIs('assistant.*') ? 'active' : '' }}" href="{{ route('assistant.index') }}">AI Assistant</a>
 <a class="{{ request()->routeIs('notifications.*') ? 'active' : '' }}" href="{{ route('notifications.index') }}">Notifications <span class="badge">{{ auth()->user()->unreadNotifications()->count() }}</span></a>
 <form method="post" action="{{ route('locale.update', auth()->user()->locale === 'ta' ? 'en' : 'ta') }}">@csrf<button type="submit">{{ auth()->user()->locale === 'ta' ? 'English' : 'தமிழ்' }}</button></form>
 <form method="post" action="{{ route('logout') }}">@csrf<button type="submit">{{ __('ui.sign_out') }}</button></form>
@@ -47,6 +48,7 @@
 <a class="{{ request()->routeIs('insurers.*') ? 'active' : '' }}" href="{{ route('insurers.index') }}">{{ __('ui.insurers') }}</a>
 <a class="{{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">{{ __('ui.products') }}</a>
 <a class="{{ request()->routeIs('followups.*') ? 'active' : '' }}" href="{{ route('followups.index') }}">{{ __('ui.followups') }}</a>
+<a class="{{ request()->routeIs('assistant.*') ? 'active' : '' }}" href="{{ route('assistant.index') }}">AI Assistant</a>
 <a class="{{ request()->routeIs('notifications.*') ? 'active' : '' }}" href="{{ route('notifications.index') }}">Notifications <span class="badge">{{ auth()->user()->unreadNotifications()->count() }} unread</span></a>
 <form method="post" action="{{ route('locale.update', auth()->user()->locale === 'ta' ? 'en' : 'ta') }}">@csrf<button type="submit">{{ auth()->user()->locale === 'ta' ? 'Switch to English' : 'தமிழ்' }}</button></form>
 <form method="post" action="{{ route('logout') }}">@csrf<button type="submit">{{ __('ui.sign_out') }}</button></form>

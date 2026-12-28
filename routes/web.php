@@ -8,6 +8,7 @@ use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\InsurerController;
+use App\Http\Controllers\InsuranceAssistantController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\PaymentController;
@@ -27,6 +28,8 @@ Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->nam
 
 Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::get('/dashboard',DashboardController::class)->name('dashboard');
+    Route::get('/assistant',[InsuranceAssistantController::class,'index'])->name('assistant.index');
+    Route::post('/assistant',[InsuranceAssistantController::class,'ask'])->middleware('throttle:10,1')->name('assistant.ask');
     Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');
     Route::post('/notifications/read-all',[NotificationController::class,'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read',[NotificationController::class,'markRead'])->name('notifications.read');
