@@ -31,7 +31,7 @@ AGENTPOLICY_TWILIO_FROM=
 Use a WhatsApp-enabled Meta Cloud API phone number and a Twilio-enabled SMS sender. Follow the provider's opt-in, approved-template, opt-out and local messaging rules. The CRM asks the sender to confirm customer consent for each send; this confirmation is an operational safeguard, not proof of legal consent.
 
 ## Customer portal provisioning
-On a customer's CRM profile, an authorized staff member creates or updates a portal account with an email and a temporary password of at least 12 characters. Share it through a secure out-of-band channel, not through the CRM notes or URL. Ask the customer to change it immediately; a dedicated first-login password-change flow and password-reset email are recommended before public launch.
+On a customer's CRM profile, an authorized staff member creates or updates a portal account with an email and a temporary password of at least 12 characters. Share it through a secure out-of-band channel, not through the CRM notes or URL. The customer can change the password from the portal after signing in. A password-reset email flow and forced first-login password rotation remain recommended before public launch.
 
 ## Security and production checklist
 - All staff CRM queries are agency scoped; agent lists are further scoped to assigned records.
