@@ -101,7 +101,7 @@
                                             <option value="other">Other</option>
                                         </select>
                                         <input type="date" name="received_at" value="{{ now()->toDateString() }}" aria-label="Received date" required>
-                                        <input name="external_reference" maxlength="255" placeholder="Reference" aria-label="UPI or bank reference">
+                                        <input name="external_reference" maxlength="120" placeholder="Reference" aria-label="UPI or bank reference">
                                         <button class="btn primary" type="submit">Save receipt</button>
                                     </form>
                                 @else
