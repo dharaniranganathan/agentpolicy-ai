@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerDocumentController;
 use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\DashboardController;
@@ -38,7 +39,13 @@ Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::post('/commissions/{entry}/received',[CommissionController::class,'recordReceived'])->name('commissions.received');
     Route::post('/payments',[PaymentController::class,'store'])->name('payments.store');
     Route::post('/payments/{payment}/mark-paid',[PaymentController::class,'markPaid'])->name('payments.mark-paid');
+
+    Route::get('/customers/{customer}/avatar',[CustomerController::class,'avatar'])->name('customers.avatar');
+    Route::post('/customers/{customer}/documents',[CustomerDocumentController::class,'store'])->name('customers.documents.store');
+    Route::get('/customers/{customer}/documents/{document}/download',[CustomerDocumentController::class,'download'])->name('customers.documents.download');
+    Route::delete('/customers/{customer}/documents/{document}',[CustomerDocumentController::class,'destroy'])->name('customers.documents.destroy');
     Route::resource('customers',CustomerController::class)->except(['show']);
+    Route::get('/customers/{customer}',[CustomerController::class,'show'])->name('customers.show');
     Route::resource('insurers',InsurerController::class)->except(['show']);
     Route::resource('products',ProductController::class)->except(['show']);
     Route::post('/policies/{policy}/ai-summary',[PolicyAiController::class,'summarize'])->name('policies.ai-summary');
