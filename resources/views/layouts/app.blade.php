@@ -46,6 +46,7 @@
 <a class="{{ request()->routeIs('payments.*') ? 'active' : '' }}" href="{{ route('payments.index') }}">{{ __('ui.payments') }}</a>
 <a class="{{ request()->routeIs('commissions.*') ? 'active' : '' }}" href="{{ route('commissions.index') }}">Commissions</a>
 <a class="{{ request()->routeIs('accounting.*') ? 'active' : '' }}" href="{{ route('accounting.index') }}">Accounting</a>
+<a class="{{ request()->routeIs('master-data.*') ? 'active' : '' }}" href="{{ route('master-data.index') }}">Master data</a>
 <a class="{{ request()->routeIs('insurers.*') ? 'active' : '' }}" href="{{ route('insurers.index') }}">{{ __('ui.insurers') }}</a>
 <a class="{{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">{{ __('ui.products') }}</a>
 <a class="{{ request()->routeIs('followups.*') ? 'active' : '' }}" href="{{ route('followups.index') }}">{{ __('ui.followups') }}</a>
