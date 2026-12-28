@@ -1,17 +1,17 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use App\\Models\\Agency;
-use App\\Models\\Customer;
-use App\\Models\\CustomerDocument;
-use App\\Models\\User;
-use App\\Services\\EncryptedPrivateFile;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Illuminate\\Http\\UploadedFile;
-use Illuminate\\Support\\Facades\\Http;
-use Illuminate\\Support\\Facades\\Storage;
-use Tests\\TestCase;
+use App\Models\Agency;
+use App\Models\Customer;
+use App\Models\CustomerDocument;
+use App\Models\User;
+use App\Services\EncryptedPrivateFile;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
 
 class AgentAssignmentAndDocumentReaderTest extends TestCase
 {
