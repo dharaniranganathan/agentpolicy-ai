@@ -15,8 +15,17 @@ class FollowUpController extends Controller
         $query = FollowUp::where('agency_id', $r->user()->agency_id)->with(['customer', 'policy']);
         if ($r->user()->role === 'agent') {
             $query->where(function ($q) use ($r) {
-                $q->whereHas('customer', fn ($c) => $c->where('assigned_agent_id', $r->user()->id))
-                    ->orWhereHas('policy', fn ($p) => $p->where('assigned_agent_id', $r->user()->id));
+                $q->where(function ($both) use ($r) {
+                    $both->whereNotNull('customer_id')->whereNotNull('policy_id')
+                        ->whereHas('customer', fn ($c) => $c->where('assigned_agent_id', $r->user()->id))
+                        ->whereHas('policy', fn ($p) => $p->where('assigned_agent_id', $r->user()->id));
+                })->orWhere(function ($customerOnly) use ($r) {
+                    $customerOnly->whereNotNull('customer_id')->whereNull('policy_id')
+                        ->whereHas('customer', fn ($c) => $c->where('assigned_agent_id', $r->user()->id));
+                })->orWhere(function ($policyOnly) use ($r) {
+                    $policyOnly->whereNull('customer_id')->whereNotNull('policy_id')
+                        ->whereHas('policy', fn ($p) => $p->where('assigned_agent_id', $r->user()->id));
+                });
             });
         }
         return view('followups.index', ['followUps' => $query->orderByRaw('completed_at is not null')->orderBy('due_at')->paginate(15)]);
