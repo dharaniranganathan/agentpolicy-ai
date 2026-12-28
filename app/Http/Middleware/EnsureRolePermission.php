@@ -20,7 +20,7 @@ class EnsureRolePermission
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        abort_unless($user && $user->is_active, 403, 'Your account is inactive.');
+        abort_unless($user && ($user->is_active ?? true), 403, 'Your account is inactive.');
         $role = strtolower((string) $user->role);
         abort_unless(in_array($role, self::ROLES, true), 403, 'Your account has no valid role.');
         $permission = $this->permissionForRoute($request->route()?->getName());
@@ -40,7 +40,8 @@ class EnsureRolePermission
             if (! str_starts_with($name, $resource.'.')) continue;
             $action = explode('.', $name, 2)[1];
             if (in_array($action, ['received', 'mark-paid', 'complete'], true)) return $resource.'.manage';
-            if (in_array($action, ['index', 'show', 'edit', 'create'], true)) return $resource.'.view';
+            if (in_array($action, ['index', 'show'], true)) return $resource.'.view';
+            if ($name === 'customers.avatar' || $name === 'customers.documents.download') return 'customers.view';
             return $resource.'.manage';
         }
         return null;
