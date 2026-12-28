@@ -89,4 +89,17 @@
     @empty<tr><td colspan="6" class="muted">No documents uploaded yet.</td></tr>@endforelse
     </tbody></table></div>
 </div>
+
+<div class="card">
+    <h2>Customer activity timeline</h2>
+    @forelse($activities as $activity)
+        <div style="padding:12px 0;border-bottom:1px solid #edf0f4">
+            <strong>{{ ucwords(str_replace('_', ' ', $activity->event)) }}</strong>
+            <div class="muted" style="font-size:12px">{{ $activity->created_at?->format('d M Y, h:i A') }} · {{ $activity->user?->name ?: 'System' }}</div>
+            <p style="white-space:pre-wrap;margin:8px 0 0">{{ $activity->description }}</p>
+        </div>
+    @empty
+        <p class="muted">No activity recorded for this customer yet.</p>
+    @endforelse
+</div>
 @endsection
