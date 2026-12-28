@@ -27,8 +27,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth',EnsureAgency::class])->group(function () {
-    Route::get('/dashboard',DashboardController::class)->name('dashboard');
+Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->group(function () {
+    Route::get('/dashboard',DashboardController::class)->name('dashboard');\n    Route::get('/team',[TeamController::class,'index'])->name('team.index');\n    Route::post('/team',[TeamController::class,'store'])->name('team.store');\n    Route::put('/team/{member}',[TeamController::class,'update'])->name('team.update');
     Route::get('/assistant',[InsuranceAssistantController::class,'index'])->name('assistant.index');
     Route::post('/assistant',[InsuranceAssistantController::class,'ask'])->middleware('throttle:10,1')->name('assistant.ask');
     Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');
