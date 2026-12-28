@@ -28,8 +28,8 @@ class PaymentController extends Controller
     }
     public function markPaid(Request $r, PremiumPayment $payment) {
         abort_unless($payment->agency_id===$r->user()->agency_id,404);
-        $d=$r->validate(['paid_amount'=>'required|numeric|min:0|max:9999999999','reference'=>'nullable|string|max:120']);
-        $payment->update(['paid_amount'=>$d['paid_amount'],'reference'=>$d['reference']??null,'paid_at'=>now(),'status'=>'paid']);
+        $d=$r->validate(['paid_amount'=>['required','numeric','min:0','max:'.$payment->amount_due],'reference'=>'nullable|string|max:120']);
+        $payment->update(['paid_amount'=>$d['paid_amount'],'reference'=>$d['reference']??null,'paid_at'=>now(),'status'=>((float)$d['paid_amount'] >= (float)$payment->amount_due ? 'paid' : 'partial')]);
         return back()->with('success','Payment marked as received.');
     }
 }
