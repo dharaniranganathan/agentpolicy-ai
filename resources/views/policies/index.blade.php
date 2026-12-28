@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Policies')
+@section('content')
+<div class="head"><div><h1>Policies</h1><p class="muted">Track policies, premiums and renewal dates.</p></div><a class="btn" href="{{ route('policies.create') }}">+ Add policy</a></div>
+<div class="card tablewrap"><table><thead><tr><th>Policy number</th><th>Customer</th><th>Insurer / product</th><th>Renewal</th><th>Premium</th><th>Status</th><th>Actions</th></tr></thead><tbody>@forelse($policies as $p)<tr><td><strong>{{ $p->policy_number }}</strong></td><td>{{ $p->customer->name }}</td><td>{{ $p->insurer->name }}<br><span class="muted">{{ $p->product?->name }}</span></td><td>{{ $p->renewal_date->format('d M Y') }}</td><td>₹{{ number_format((float)$p->premium_amount,2) }}</td><td><span class="badge">{{ ucfirst($p->status) }}</span></td><td><div class="actions"><a class="btn small secondary" href="{{ route('policies.edit',$p) }}">Edit</a><form method="post" action="{{ route('policies.destroy',$p) }}" onsubmit="return confirm('Delete this policy?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>@empty<tr><td colspan="7" class="muted">No policies recorded yet.</td></tr>@endforelse</tbody></table><div class="pagination">{{ $policies->links() }}</div></div>
+@endsection
