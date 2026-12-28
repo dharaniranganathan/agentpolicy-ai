@@ -7,6 +7,7 @@ use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\InsurerController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PolicyAiController;
@@ -25,6 +26,9 @@ Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->nam
 
 Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::get('/dashboard',DashboardController::class)->name('dashboard');
+    Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');
+    Route::post('/notifications/read-all',[NotificationController::class,'markAllRead'])->name('notifications.read-all');
+    Route::post('/notifications/{notification}/read',[NotificationController::class,'markRead'])->name('notifications.read');
     Route::get('/payments',[PaymentController::class,'index'])->name('payments.index');
     Route::get('/commissions',[CommissionController::class,'index'])->name('commissions.index');
     Route::get('/accounting',[AccountingController::class,'index'])->name('accounting.index');
