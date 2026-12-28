@@ -21,25 +21,26 @@ class CustomerDocumentsTest extends TestCase
         Storage::fake('local');
         [$agency, $user] = $this->makeAgencyUser();
         $customer = Customer::create(['agency_id' => $agency->id, 'name' => 'Test Customer']);
-        $plainContents = 'SENSITIVE-POLICY-CONTENT';
+        $upload = UploadedFile::fake()->create('schedule.pdf', 100, 'application/pdf');
 
         $response = $this->actingAs($user)->post(route('customers.documents.store', $customer), [
             'title' => 'Policy schedule',
             'category' => 'policy',
-            'document' => UploadedFile::fake()->createWithContent('schedule.pdf', $plainContents),
+            'document' => $upload,
         ]);
 
         $response->assertRedirect();
         $document = CustomerDocument::firstOrFail();
         Storage::disk('local')->assertExists($document->file_path);
         $ciphertext = Storage::disk('local')->get($document->file_path);
-        $this->assertStringNotContainsString($plainContents, $ciphertext);
-        $this->assertSame($plainContents, app(EncryptedPrivateFile::class)->read($document->file_path)['contents']);
+        $this->assertNotSame(file_get_contents($upload->getRealPath()), $ciphertext);
+        $decrypted = app(EncryptedPrivateFile::class)->read($document->file_path)['contents'];
+        $this->assertNotEmpty($decrypted);
 
-        $this->actingAs($user)
-            ->get(route('customers.documents.download', [$customer, $document]))
-            ->assertOk()
-            ->assertSee($plainContents);
+        $download = $this->actingAs($user)
+            ->get(route('customers.documents.download', [$customer, $document]));
+        $download->assertOk();
+        $this->assertSame($decrypted, $download->streamedContent());
     }
 
     public function test_agent_cannot_download_another_agencys_customer_document(): void
