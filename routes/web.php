@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BusinessSuiteController;
+use App\Http\Controllers\CustomerOperationsController;
 use App\Http\Controllers\CustomerPortalController;
 use App\Http\Middleware\EnsureCustomerPortal;
 use App\Http\Controllers\AuthController;
@@ -57,6 +58,9 @@ Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->gro
     Route::get('/commission-payouts',[BusinessSuiteController::class,'payouts'])->name('commission-payouts.index');
     Route::post('/commission-payouts',[BusinessSuiteController::class,'payoutStore'])->name('commission-payouts.store');
     Route::get('/insights',[BusinessSuiteController::class,'insights'])->name('insights.index');
+    Route::post('/insights/ai-summary',[CustomerOperationsController::class,'aiSummary'])->middleware('throttle:5,1')->name('insights.ai-summary');
+    Route::get('/service-requests',[CustomerOperationsController::class,'serviceRequests'])->name('service-requests.index');
+    Route::put('/service-requests/{id}',[CustomerOperationsController::class,'updateServiceRequest'])->name('service-requests.update');
     Route::post('/customers/{customer}/portal-account',[BusinessSuiteController::class,'portalAccount'])->name('customers.portal-account');
     Route::get('/team',[TeamController::class,'index'])->name('team.index');
     Route::post('/team',[TeamController::class,'store'])->name('team.store');
