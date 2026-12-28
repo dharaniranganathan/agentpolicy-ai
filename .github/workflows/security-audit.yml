@@ -23,7 +23,10 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
-      - name: Validate Composer manifest
+      # This repository currently does not commit composer.lock.
+      - name: Resolve dependencies without installing
+        run: composer update --no-install --no-interaction
+      - name: Validate Composer manifest and lock
         run: composer validate --strict
-      - name: Audit installed dependency advisories
+      - name: Audit dependency advisories
         run: composer audit --no-interaction
