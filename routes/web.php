@@ -5,7 +5,7 @@ use App\\Http\\Controllers\\CustomerController;
 use App\\Http\\Controllers\\DashboardController;
 use App\\Http\\Controllers\\FollowUpController;
 use App\\Http\\Controllers\\InsurerController;
-use App\\Http\\Controllers\\PolicyController;
+use App\\Http\\Controllers\\PolicyController;\nuse App\\Http\\Controllers\\PolicyAiController;
 use App\\Http\\Controllers\\ProductController;
 use App\\Http\\Middleware\\EnsureAgency;
 use Illuminate\\Support\\Facades\\Route;
@@ -24,7 +24,7 @@ Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::resource('customers',CustomerController::class)->except(['show']);
     Route::resource('insurers',InsurerController::class)->except(['show']);
     Route::resource('products',ProductController::class)->except(['show']);
-    Route::resource('policies',PolicyController::class)->except(['show']);
+    Route::post('/policies/{policy}/ai-summary',[PolicyAiController::class,'summarize'])->name('policies.ai-summary');\n    Route::resource('policies',PolicyController::class)->except(['show']);
     Route::post('/followups/{followup}/complete',[FollowUpController::class,'complete'])->name('followups.complete');
     Route::resource('followups',FollowUpController::class)->except(['show']);
     Route::post('/locale/{locale}', function (string $locale) {
