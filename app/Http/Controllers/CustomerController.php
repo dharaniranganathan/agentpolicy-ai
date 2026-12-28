@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Customer;
 use App\Models\User;
 use App\Services\EncryptedPrivateFile;
@@ -27,7 +28,14 @@ class CustomerController extends Controller
     {
         $this->own($r, $customer);
         $customer->load(['policies.insurer', 'documents.policy', 'assignedAgent']);
-        return view('customers.show', compact('customer'));
+        $activities = Activity::where('agency_id', $r->user()->agency_id)
+            ->where('subject_type', Customer::class)
+            ->where('subject_id', $customer->id)
+            ->with('user')
+            ->orderByDesc('created_at')
+            ->limit(30)
+            ->get();
+        return view('customers.show', compact('customer', 'activities'));
     }
 
     public function avatar(Request $r, Customer $customer, EncryptedPrivateFile $files)
