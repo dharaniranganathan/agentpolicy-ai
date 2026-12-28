@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Services;
+namespace App\Services;
 
-use App\\Models\\CustomerDocument;
-use Illuminate\\Support\\Facades\\Http;
+use App\Models\CustomerDocument;
+use Illuminate\Support\Facades\Http;
 use RuntimeException;
-use Symfony\\Component\\Process\\Process;
+use Symfony\Component\Process\Process;
 
 class PolicyDocumentReaderService
 {
@@ -82,7 +82,7 @@ class PolicyDocumentReaderService
                 throw new RuntimeException('This PDF appears to be scanned or contains no selectable text. Upload a clear page image for AI extraction.');
             }
             return $text;
-        } catch (\\Symfony\\Component\\Process\\Exception\\ExceptionInterface $e) {
+        } catch (\Symfony\Component\Process\Exception\ExceptionInterface $e) {
             throw new RuntimeException('PDF text extraction is unavailable. Install Poppler pdftotext or upload a clear JPG/PNG image instead.');
         } finally {
             @unlink($path);
