@@ -16,16 +16,24 @@ class CommissionController extends Controller
     public function index(Request $request)
     {
         $agencyId = $request->user()->agency_id;
+        $entriesQuery = CommissionEntry::where('agency_id', $agencyId);
+        $policiesQuery = Policy::where('agency_id', $agencyId);
+
+        if ($request->user()->role === 'agent') {
+            $entriesQuery->whereHas('policy', fn ($query) => $query->where('assigned_agent_id', $request->user()->id));
+            $policiesQuery->where('assigned_agent_id', $request->user()->id);
+        }
+
         return view('commissions.index', [
             'rules' => CommissionRule::where('agency_id', $agencyId)->with(['insurer', 'product'])->latest()->get(),
-            'entries' => CommissionEntry::where('agency_id', $agencyId)->with('policy.customer', 'policy.insurer', 'rule')->latest()->paginate(20),
+            'entries' => (clone $entriesQuery)->with('policy.customer', 'policy.insurer', 'rule')->latest()->paginate(20),
             'insurers' => Insurer::where('agency_id', $agencyId)->orderBy('name')->get(),
             'products' => Product::where('agency_id', $agencyId)->orderBy('name')->get(),
-            'policiesWithoutCommission' => Policy::where('agency_id', $agencyId)->whereDoesntHave('commissionEntry')->count(),
+            'policiesWithoutCommission' => (clone $policiesQuery)->whereDoesntHave('commissionEntry')->count(),
             'totals' => [
-                'expected' => CommissionEntry::where('agency_id', $agencyId)->sum('expected_amount'),
-                'received' => CommissionEntry::where('agency_id', $agencyId)->sum('received_amount'),
-                'pending' => CommissionEntry::where('agency_id', $agencyId)->sum(DB::raw('expected_amount - received_amount')),
+                'expected' => (clone $entriesQuery)->sum('expected_amount'),
+                'received' => (clone $entriesQuery)->sum('received_amount'),
+                'pending' => (clone $entriesQuery)->sum(DB::raw('expected_amount - received_amount')),
             ],
         ]);
     }
