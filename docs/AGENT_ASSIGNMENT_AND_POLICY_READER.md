@@ -6,6 +6,7 @@
 - New customers created by an agent are automatically assigned to that agent.
 - Agents can list, open, edit and manage only customers assigned to their account.
 - Policies inherit the assigned agent from their customer. Agents can only create policies for customers assigned to them and only see their assigned policies.
+- Related follow-ups, premium due items, collection receipts and commission entries are filtered to the agent's assigned policies/customers. Policy AI summaries also enforce the assignment boundary.
 - Customer documents and profile photos follow the same customer access boundary.
 - Owners, admins, accountants and viewers retain their role-based agency-wide access according to the RBAC rules.
 - Existing records remain unassigned after migration. An owner or admin should assign them from the customer edit screen before agents can access them.
