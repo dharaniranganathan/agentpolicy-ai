@@ -8,6 +8,7 @@ use App\Models\CommissionEntry;
 use App\Models\FollowUp;
 use App\Models\Policy;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class InsuranceAssistantService
