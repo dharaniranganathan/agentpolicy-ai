@@ -1,13 +1,13 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Customer;
-use App\\Models\\CustomerDocument;
-use App\\Services\\EncryptedPrivateFile;
-use App\\Services\\PolicyDocumentReaderService;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
+use App\Models\Customer;
+use App\Models\CustomerDocument;
+use App\Services\EncryptedPrivateFile;
+use App\Services\PolicyDocumentReaderService;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CustomerDocumentController extends Controller
 {
