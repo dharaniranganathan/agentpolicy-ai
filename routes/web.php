@@ -19,6 +19,7 @@ use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PolicyAiController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\VoiceCaptureController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\EnsureAgency;
 use App\Http\Middleware\EnsureRolePermission;
@@ -67,6 +68,8 @@ Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->gro
     Route::post('/team',[TeamController::class,'store'])->name('team.store');
     Route::put('/team/{member}',[TeamController::class,'update'])->name('team.update');
     Route::get('/assistant',[InsuranceAssistantController::class,'index'])->name('assistant.index');
+    Route::get('/voice-notes',[VoiceCaptureController::class,'index'])->name('voice-notes.index');
+    Route::post('/voice-notes',[VoiceCaptureController::class,'store'])->middleware('throttle:20,1')->name('voice-notes.store');
     Route::post('/assistant',[InsuranceAssistantController::class,'ask'])->middleware('throttle:10,1')->name('assistant.ask');
     Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');
     Route::post('/notifications/read-all',[NotificationController::class,'markAllRead'])->name('notifications.read-all');
