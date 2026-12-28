@@ -1,16 +1,16 @@
 <?php
 
-use App\\Http\\Controllers\\AuthController;
-use App\\Http\\Controllers\\CustomerController;
-use App\\Http\\Controllers\\DashboardController;
-use App\\Http\\Controllers\\FollowUpController;
-use App\\Http\\Controllers\\InsurerController;
-use App\\Http\\Controllers\\PolicyController;
-use App\\Http\\Controllers\\PaymentController;
-use App\\Http\\Controllers\\PolicyAiController;
-use App\\Http\\Controllers\\ProductController;
-use App\\Http\\Middleware\\EnsureAgency;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FollowUpController;
+use App\Http\Controllers\InsurerController;
+use App\Http\Controllers\PolicyController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PolicyAiController;
+use App\Http\Controllers\ProductController;
+use App\Http\Middleware\EnsureAgency;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
 Route::middleware('guest')->group(function () {
