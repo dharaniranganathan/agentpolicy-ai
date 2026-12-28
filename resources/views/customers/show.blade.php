@@ -23,6 +23,18 @@
     @if($customer->notes)<div><strong>Notes</strong><p>{{ $customer->notes }}</p></div>@endif
 </div>
 
+@if(session('policy_extraction'))
+<div class="card" style="margin-bottom:18px;border:1px solid #8bb5ee">
+    <h2>AI-extracted policy fields</h2>
+    <p class="muted">Source: {{ session('policy_extraction_document') }}. Review every value against the original document. Nothing has been saved as a policy yet.</p>
+    <div class="tablewrap"><table><tbody>
+    @foreach(session('policy_extraction') as $field => $value)
+        <tr><th>{{ ucwords(str_replace('_',' ',$field)) }}</th><td>{{ is_array($value) ? implode('; ', $value) : ($value === null || $value === '' ? 'Not found' : $value) }}</td></tr>
+    @endforeach
+    </tbody></table></div>
+</div>
+@endif
+
 <div class="card" style="margin-bottom:18px">
     <h2>Insurance policies</h2>
     <div class="tablewrap"><table><thead><tr><th>Policy number</th><th>Insurer</th><th>Premium</th><th>Renewal</th><th>Status</th></tr></thead><tbody>
