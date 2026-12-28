@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use App\Models\CustomerDocument;
 use App\Services\EncryptedPrivateFile;
+use App\Services\PolicyDocumentReaderService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -39,8 +40,7 @@ class CustomerDocumentController extends Controller
 
     public function download(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files)
     {
-        $this->ensureCustomerAccess($request, $customer);
-        abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
+        $this->ensureDocumentAccess($request, $customer, $document);
         abort_unless($files->exists($document->file_path), 404);
         $payload = $files->read($document->file_path);
 
@@ -55,10 +55,30 @@ class CustomerDocumentController extends Controller
         );
     }
 
+    public function extract(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files, PolicyDocumentReaderService $reader)
+    {
+        $this->ensureDocumentAccess($request, $customer, $document);
+        $request->validate(['ai_consent' => 'accepted']);
+        abort_unless(in_array($document->category, ['policy', 'renewal', 'proposal'], true), 422, 'Choose a policy, renewal or proposal document for extraction.');
+        abort_unless($files->exists($document->file_path), 404);
+
+        $payload = $files->read($document->file_path);
+        try {
+            $fields = $reader->extract($document, $payload['contents'], $payload['mime_type']);
+            return back()->with('success', 'AI extraction complete. Review every field before saving a policy.')
+                ->with('policy_extraction', $fields)
+                ->with('policy_extraction_document', $document->title);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['document_ai' => $exception->getMessage()]);
+        } catch (Throwable $exception) {
+            report($exception);
+            return back()->withErrors(['document_ai' => 'AI extraction failed. Check the model configuration and try again.']);
+        }
+    }
+
     public function destroy(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files)
     {
-        $this->ensureCustomerAccess($request, $customer);
-        abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
+        $this->ensureDocumentAccess($request, $customer, $document);
         $files->delete($document->file_path);
         $document->delete();
 
@@ -68,5 +88,14 @@ class CustomerDocumentController extends Controller
     private function ensureCustomerAccess(Request $request, Customer $customer): void
     {
         abort_unless($customer->agency_id === $request->user()->agency_id, 404);
+        if ($request->user()->role === 'agent') {
+            abort_unless($customer->assigned_agent_id === $request->user()->id, 404);
+        }
+    }
+
+    private function ensureDocumentAccess(Request $request, Customer $customer, CustomerDocument $document): void
+    {
+        $this->ensureCustomerAccess($request, $customer);
+        abort_unless($document->customer_id === $customer->id && $document->agency_id === $request->user()->agency_id, 404);
     }
 }

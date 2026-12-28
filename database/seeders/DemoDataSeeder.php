@@ -107,7 +107,7 @@ class DemoDataSeeder extends Seeder
             foreach ($customerSpecs as $spec) {
                 $customers[$spec['name']] = Customer::updateOrCreate(
                     ['agency_id' => $agency->id, 'email' => $spec['email']],
-                    array_merge($spec, ['agency_id' => $agency->id])
+                    array_merge($spec, ['agency_id' => $agency->id, 'assigned_agent_id' => $agent->id])
                 );
             }
 
@@ -128,6 +128,7 @@ class DemoDataSeeder extends Seeder
                     ['agency_id' => $agency->id, 'policy_number' => $spec['number']],
                     [
                         'customer_id' => $customers[$spec['customer']]->id,
+                        'assigned_agent_id' => $agent->id,
                         'insurer_id' => $insurers[$spec['insurer']]->id,
                         'product_id' => $products[$spec['product']]->id,
                         'premium_amount' => $spec['premium'],

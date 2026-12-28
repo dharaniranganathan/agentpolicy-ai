@@ -15,12 +15,25 @@
         @endif
         <div><h2 style="margin:0">{{ $customer->name }}</h2><p class="muted">{{ $customer->phone ?: 'No phone number' }} · {{ $customer->email ?: 'No email' }}</p><p class="muted">Customer since {{ $customer->created_at->format('d M Y') }}</p></div>
     </div>
+    <p class="muted">Assigned agent: <strong>{{ $customer->assignedAgent?->name ?: 'Unassigned' }}</strong></p>
     <div class="grid2" style="margin-top:20px">
         <div><strong>Date of birth</strong><p>{{ $customer->date_of_birth?->format('d M Y') ?: '—' }}</p></div>
         <div><strong>Address</strong><p>{{ $customer->address ?: '—' }}</p></div>
     </div>
     @if($customer->notes)<div><strong>Notes</strong><p>{{ $customer->notes }}</p></div>@endif
 </div>
+
+@if(session('policy_extraction'))
+<div class="card" style="margin-bottom:18px;border:1px solid #8bb5ee">
+    <h2>AI-extracted policy fields</h2>
+    <p class="muted">Source: {{ session('policy_extraction_document') }}. Review every value against the original document. Nothing has been saved as a policy yet.</p>
+    <div class="tablewrap"><table><tbody>
+    @foreach(session('policy_extraction') as $field => $value)
+        <tr><th>{{ ucwords(str_replace('_',' ',$field)) }}</th><td>{{ is_array($value) ? implode('; ', $value) : ($value === null || $value === '' ? 'Not found' : $value) }}</td></tr>
+    @endforeach
+    </tbody></table></div>
+</div>
+@endif
 
 <div class="card" style="margin-bottom:18px">
     <h2>Insurance policies</h2>
@@ -50,7 +63,13 @@
     <h2>Documents ({{ $customer->documents->count() }})</h2>
     <div class="tablewrap"><table><thead><tr><th>Document</th><th>Type</th><th>Policy</th><th>Uploaded</th><th>Size</th><th>Actions</th></tr></thead><tbody>
     @forelse($customer->documents as $document)
-        <tr><td><strong>{{ $document->title }}</strong><div class="muted">{{ $document->original_name }}</div></td><td>{{ ucwords(str_replace('_',' ',$document->category)) }}</td><td>{{ $document->policy?->policy_number ?: '—' }}</td><td>{{ $document->created_at->format('d M Y') }}</td><td>{{ number_format($document->file_size / 1024, 0) }} KB</td><td><div class="actions"><a class="btn small secondary" href="{{ route('customers.documents.download', [$customer,$document]) }}">Download</a><form method="post" action="{{ route('customers.documents.destroy', [$customer,$document]) }}" onsubmit="return confirm('Delete this document?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>
+        <tr><td><strong>{{ $document->title }}</strong><div class="muted">{{ $document->original_name }}</div></td><td>{{ ucwords(str_replace('_',' ',$document->category)) }}</td><td>{{ $document->policy?->policy_number ?: '—' }}</td><td>{{ $document->created_at->format('d M Y') }}</td><td>{{ number_format($document->file_size / 1024, 0) }} KB</td><td><div class="actions"><a class="btn small secondary" href="{{ route('customers.documents.download', [$customer,$document]) }}">Download</a>
+@if(in_array($document->category, ['policy','renewal','proposal'], true) && in_array($document->mime_type, ['application/pdf','image/jpeg','image/png','image/webp'], true))
+<form method="post" action="{{ route('customers.documents.extract', [$customer,$document]) }}" style="max-width:260px">@csrf
+<label style="font-size:11px;font-weight:500"><input type="checkbox" name="ai_consent" value="1" required style="width:auto"> I consent to sending this document to the configured AI provider for extraction.</label>
+<button class="btn small" type="submit">AI extract</button></form>
+@endif
+<form method="post" action="{{ route('customers.documents.destroy', [$customer,$document]) }}" onsubmit="return confirm('Delete this document?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>
     @empty<tr><td colspan="6" class="muted">No documents uploaded yet.</td></tr>@endforelse
     </tbody></table></div>
 </div>

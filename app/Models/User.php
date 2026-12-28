@@ -14,4 +14,6 @@ class User extends Authenticatable
     protected $hidden = ['password','remember_token'];
     protected function casts(): array { return ['email_verified_at' => 'datetime','password' => 'hashed','is_active' => 'boolean']; }
     public function agency(): BelongsTo { return $this->belongsTo(Agency::class); }
+    public function assignedCustomers() { return $this->hasMany(Customer::class, 'assigned_agent_id'); }
+    public function assignedPolicies() { return $this->hasMany(Policy::class, 'assigned_agent_id'); }
 }

@@ -18,5 +18,5 @@ AgentPolicy AI uses five fixed agency roles with server-side route authorization
 - Users cannot change their own role or deactivate themselves through team management.
 - Existing agency-level record isolation remains in place.
 
-## Important scope limitation
-This version does not yet implement per-agent record ownership/assignment. An agent can access records permitted to the agent role within their agency. Add created_by / assigned_to relationships and record policies before promising agent-only customer/policy visibility.
+## Agent-level assignment
+The follow-on Agent Assignment feature adds `assigned_agent_id` to customers and policies. Owners/admins assign customers to active agents; policies inherit the customer assignment. Agents can access only their assigned customers and related policies, documents, follow-ups, premium dues/collections, commission entries and policy AI summaries. Existing records remain unassigned after migration and must be assigned by an owner/admin.

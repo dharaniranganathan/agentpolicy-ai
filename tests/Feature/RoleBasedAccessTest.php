@@ -50,6 +50,6 @@ class RoleBasedAccessTest extends TestCase
         ]);
         $this->actingAs($admin)->put(route('team.update', $target), [
             'role' => 'owner', 'is_active' => 1,
-        ])->assertForbidden();
+         ])->assertSessionHasErrors('role');
     }
 }
