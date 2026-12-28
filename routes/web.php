@@ -14,8 +14,10 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PolicyAiController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\EnsureAgency;
+use App\Http\Middleware\EnsureRolePermission;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
@@ -27,8 +29,11 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth',EnsureAgency::class])->group(function () {
+Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->group(function () {
     Route::get('/dashboard',DashboardController::class)->name('dashboard');
+    Route::get('/team',[TeamController::class,'index'])->name('team.index');
+    Route::post('/team',[TeamController::class,'store'])->name('team.store');
+    Route::put('/team/{member}',[TeamController::class,'update'])->name('team.update');
     Route::get('/assistant',[InsuranceAssistantController::class,'index'])->name('assistant.index');
     Route::post('/assistant',[InsuranceAssistantController::class,'ask'])->middleware('throttle:10,1')->name('assistant.ask');
     Route::get('/notifications',[NotificationController::class,'index'])->name('notifications.index');

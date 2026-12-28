@@ -16,6 +16,9 @@ class DemoDataSeederTest extends TestCase
         $this->seed(DemoDataSeeder::class);
 
         $this->assertDatabaseHas('users', ['email' => 'demo@agentpolicy.test']);
+        foreach (['owner', 'admin', 'accountant', 'viewer'] as $role) {
+            $this->assertDatabaseHas('users', ['email' => 'demo-'.$role.'@agentpolicy.test', 'role' => $role]);
+        }
         $this->assertSame(6, DB::table('customers')->count());
         $this->assertSame(3, DB::table('insurers')->count());
         $this->assertSame(3, DB::table('products')->count());
@@ -34,6 +37,7 @@ class DemoDataSeederTest extends TestCase
 
         $this->assertSame(1, DB::table('agencies')->count());
         $this->assertSame(1, DB::table('users')->where('email', 'demo@agentpolicy.test')->count());
+        $this->assertSame(5, DB::table('users')->count());
         $this->assertSame(6, DB::table('customers')->count());
         $this->assertSame(6, DB::table('policies')->count());
         $this->assertSame(2, DB::table('collection_transactions')->count());

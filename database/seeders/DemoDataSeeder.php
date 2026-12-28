@@ -43,6 +43,28 @@ class DemoDataSeeder extends Seeder
                 ]
             );
 
+            // Additional demo logins make each RBAC role easy to preview.
+            $roleUsers = [
+                ['name' => 'Demo Owner', 'email' => 'demo-owner@agentpolicy.test', 'role' => 'owner'],
+                ['name' => 'Demo Admin', 'email' => 'demo-admin@agentpolicy.test', 'role' => 'admin'],
+                ['name' => 'Demo Accountant', 'email' => 'demo-accountant@agentpolicy.test', 'role' => 'accountant'],
+                ['name' => 'Demo Viewer', 'email' => 'demo-viewer@agentpolicy.test', 'role' => 'viewer'],
+            ];
+
+            foreach ($roleUsers as $roleUser) {
+                User::updateOrCreate(
+                    ['email' => $roleUser['email']],
+                    [
+                        'name' => $roleUser['name'],
+                        'agency_id' => $agency->id,
+                        'role' => $roleUser['role'],
+                        'locale' => 'en',
+                        'password' => Hash::make('AgentPolicy@123'),
+                        'is_active' => true,
+                    ]
+                );
+            }
+
             $insurerSpecs = [
                 ['name' => 'Sundaram Secure Insurance', 'phone' => '1800-000-1001', 'email' => 'support@sundaram-demo.test', 'website' => 'https://example.com'],
                 ['name' => 'National Shield Life', 'phone' => '1800-000-1002', 'email' => 'support@nationalshield-demo.test', 'website' => 'https://example.com'],
