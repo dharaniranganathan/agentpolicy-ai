@@ -113,7 +113,7 @@ class CustomerController extends Controller
     private function agents(Request $r)
     {
         return in_array($r->user()->role, ['owner', 'admin'], true)
-            ? User::where('agency_id', $r->user()->agency_id)->where('role', 'agent')->orderBy('name')->get()
+            ? User::where('agency_id', $r->user()->agency_id)->where('role', 'agent')->where('is_active', true)->orderBy('name')->get()
             : collect();
     }
 
