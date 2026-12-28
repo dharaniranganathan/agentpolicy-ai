@@ -29,8 +29,32 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth')->name('logout');
 
+Route::prefix('portal')->name('portal.')->group(function () {
+    Route::get('/login',[CustomerPortalController::class,'loginForm'])->name('login');
+    Route::post('/login',[CustomerPortalController::class,'login'])->middleware('throttle:5,1')->name('login.store');
+    Route::middleware(EnsureCustomerPortal::class)->group(function () {
+        Route::get('/',[CustomerPortalController::class,'home'])->name('home');
+        Route::post('/requests',[CustomerPortalController::class,'requestService'])->middleware('throttle:5,1')->name('requests.store');
+        Route::get('/documents/{document}',[CustomerPortalController::class,'document'])->name('documents.download');
+        Route::post('/logout',[CustomerPortalController::class,'logout'])->name('logout');
+    });
+});
+
 Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->group(function () {
     Route::get('/dashboard',DashboardController::class)->name('dashboard');
+    Route::get('/claims',[BusinessSuiteController::class,'claims'])->name('claims.index');
+    Route::post('/claims',[BusinessSuiteController::class,'claimStore'])->name('claims.store');
+    Route::put('/claims/{id}',[BusinessSuiteController::class,'claimUpdate'])->name('claims.update');
+    Route::get('/leads',[BusinessSuiteController::class,'leads'])->name('leads.index');
+    Route::post('/leads',[BusinessSuiteController::class,'leadStore'])->name('leads.store');
+    Route::put('/leads/{id}',[BusinessSuiteController::class,'leadUpdate'])->name('leads.update');
+    Route::post('/leads/{id}/convert',[BusinessSuiteController::class,'leadConvert'])->name('leads.convert');
+    Route::get('/messages',[BusinessSuiteController::class,'messages'])->name('messages.index');
+    Route::post('/messages',[BusinessSuiteController::class,'messageStore'])->middleware('throttle:10,1')->name('messages.store');
+    Route::get('/commission-payouts',[BusinessSuiteController::class,'payouts'])->name('commission-payouts.index');
+    Route::post('/commission-payouts',[BusinessSuiteController::class,'payoutStore'])->name('commission-payouts.store');
+    Route::get('/insights',[BusinessSuiteController::class,'insights'])->name('insights.index');
+    Route::post('/customers/{customer}/portal-account',[BusinessSuiteController::class,'portalAccount'])->name('customers.portal-account');
     Route::get('/team',[TeamController::class,'index'])->name('team.index');
     Route::post('/team',[TeamController::class,'store'])->name('team.store');
     Route::put('/team/{member}',[TeamController::class,'update'])->name('team.update');
