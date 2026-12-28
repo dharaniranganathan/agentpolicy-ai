@@ -38,7 +38,7 @@ Route::prefix('portal')->name('portal.')->group(function () {
     Route::post('/login',[CustomerPortalController::class,'login'])->middleware('throttle:5,1')->name('login.store');
     Route::middleware(EnsureCustomerPortal::class)->group(function () {
         Route::get('/',[CustomerPortalController::class,'home'])->name('home');
-        Route::post('/requests',[CustomerPortalController::class,'requestService'])->middleware('throttle:5,1')->name('requests.store');
+        Route::post('/requests',[CustomerPortalController::class,'requestService'])->middleware('throttle:5,1')->name('requests.store');\n        Route::post('/password',[CustomerPortalController::class,'changePassword'])->middleware('throttle:5,1')->name('password.change');
         Route::get('/documents/{document}',[CustomerPortalController::class,'document'])->name('documents.download');
         Route::post('/logout',[CustomerPortalController::class,'logout'])->name('logout');
     });
