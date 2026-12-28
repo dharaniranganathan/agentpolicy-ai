@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title',$followUp->exists ? 'Edit follow-up' : 'Add follow-up')
+@section('content')
+<div class="head"><h1>{{ $followUp->exists ? 'Edit follow-up' : 'Add follow-up' }}</h1><a href="{{ route('followups.index') }}">Back to follow-ups</a></div>
+<div class="card"><form method="post" action="{{ $followUp->exists ? route('followups.update',$followUp) : route('followups.store') }}">@csrf @if($followUp->exists) @method('PUT') @endif
+<div class="field"><label>Task title *</label><input name="title" value="{{ old('title',$followUp->title) }}" required></div><div class="grid2"><div class="field"><label>Customer</label><select name="customer_id"><option value="">None</option>@foreach($customers as $c)<option value="{{ $c->id }}" @selected(old('customer_id',$followUp->customer_id)==$c->id)>{{ $c->name }}</option>@endforeach</select></div><div class="field"><label>Related policy</label><select name="policy_id"><option value="">None</option>@foreach($policies as $p)<option value="{{ $p->id }}" @selected(old('policy_id',$followUp->policy_id)==$p->id)>{{ $p->policy_number }}</option>@endforeach</select></div><div class="field"><label>Due date and time *</label><input type="datetime-local" name="due_at" value="{{ old('due_at',$followUp->due_at?->format('Y-m-d\\TH:i')) }}" required></div></div><div class="field"><label>Description</label><textarea name="description">{{ old('description',$followUp->description) }}</textarea></div><button class="btn">Save follow-up</button>
+</form></div>
+@endsection
