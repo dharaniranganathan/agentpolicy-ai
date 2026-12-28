@@ -48,7 +48,8 @@ class CompleteBusinessSuiteTest extends TestCase {
   $this->actingAs($u)->post(route('messages.store'),['customer_id'=>$c->id,'channel'=>'sms','purpose'=>'renewal','recipient'=>$c->phone,'body'=>'Renewal reminder'])->assertSessionHasErrors('consent_confirmed');
   $this->assertDatabaseCount('outbound_messages',0);
  }
-\n public function test_agent_cannot_view_another_agents_claims(): void {
+
+ public function test_agent_cannot_view_another_agents_claims(): void {
   [$a,$owner]=$this->owner('scope');$agentA=User::create(['agency_id'=>$a->id,'name'=>'Agent A','email'=>'agentA@example.test','password'=>'password-password','role'=>'agent','locale'=>'en','is_active'=>true]);$agentB=User::create(['agency_id'=>$a->id,'name'=>'Agent B','email'=>'agentB@example.test','password'=>'password-password','role'=>'agent','locale'=>'en','is_active'=>true]);$c=Customer::create(['agency_id'=>$a->id,'assigned_agent_id'=>$agentB->id,'name'=>'B Customer']);
   DB::table('claim_cases')->insert(['agency_id'=>$a->id,'customer_id'=>$c->id,'assigned_agent_id'=>$agentB->id,'claim_number'=>'CLM-B','incident_date'=>today()->toDateString(),'claim_type'=>'health','status'=>'submitted','created_at'=>now(),'updated_at'=>now()]);
   $this->actingAs($agentA)->get(route('claims.index'))->assertOk()->assertDontSee('CLM-B');
