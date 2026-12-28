@@ -46,6 +46,7 @@ class InsuranceAssistantTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('assistant.ask'), [
             'question' => 'What should I focus on this week?',
+            'ai_consent' => '1',
         ]);
 
         $response->assertRedirect(route('assistant.index'));
@@ -80,6 +81,7 @@ class InsuranceAssistantTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('assistant.ask'), [
             'question' => 'How many renewals are coming?',
+            'ai_consent' => '1',
         ]);
 
         $response->assertRedirect();
