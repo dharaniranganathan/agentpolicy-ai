@@ -130,7 +130,7 @@ class CustomerController extends Controller
         ];
 
         if (in_array($r->user()->role, ['owner', 'admin'], true)) {
-            $rules['assigned_agent_id'] = ['nullable', 'integer', Rule::exists('users', 'id')->where('agency_id', $r->user()->agency_id)->where('role', 'agent')];
+            $rules['assigned_agent_id'] = ['nullable', 'integer', Rule::exists('users', 'id')->where('agency_id', $r->user()->agency_id)->where('role', 'agent')->where('is_active', true)];
         }
 
         $data = $r->validate($rules);
