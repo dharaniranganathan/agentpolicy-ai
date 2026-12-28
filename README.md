@@ -78,6 +78,20 @@ Demo sign-in:
 - Email: `demo@agentpolicy.test`
 - Password: `AgentPolicy@123`
 
-The seeder creates a fictional agency, one demo agent, six customers, three insurers, three products, six policies, premium dues and sample receipts, commission rules and entries, follow-ups, and cashbook transactions. Renewal dates include 30-day, 7-day and 1-day examples so the reminder workflow can be explored. All names, contact details, policy numbers, receipts and transactions are synthetic test data.
+The seeder creates a fictional agency, six customers, three insurers, three products, six policies, premium dues and sample receipts, commission rules and entries, follow-ups, and cashbook transactions. Renewal dates include 30-day, 7-day and 1-day examples so the reminder workflow can be explored. All names, contact details, policy numbers, receipts and transactions are synthetic test data.
 
-The seeder is designed to be repeatable and updates its own demo records rather than creating a fresh duplicate set on every run. Do not use these demo credentials in production, and never enter real customer data into a public demo environment.
+### Demo accounts
+
+All accounts use the same sample password: `AgentPolicy@123`.
+
+| Role | Email |
+| --- | --- |
+| Existing demo agent | `demo@agentpolicy.test` |
+| Owner | `demo-owner@agentpolicy.test` |
+| Admin | `demo-admin@agentpolicy.test` |
+| Accountant | `demo-accountant@agentpolicy.test` |
+| Viewer | `demo-viewer@agentpolicy.test` |
+
+Use these accounts only in a local development/demo environment. Do not use these credentials in production or expose a public demo with these passwords.
+
+The seeder is designed to be repeatable and updates its own demo records rather than creating a fresh duplicate set on every run. Never enter real customer data into a public demo environment.
