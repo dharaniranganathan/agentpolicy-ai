@@ -16,7 +16,7 @@ class TeamController extends Controller
         abort_unless(in_array($request->user()->role, ['owner', 'admin'], true), 403);
         return view('team.index', [
             'members' => User::where('agency_id', $request->user()->agency_id)->orderBy('name')->paginate(20),
-            'roles' => self::ASSIGNABLE_ROLES,
+            'roles' => $request->user()->role === 'owner' ? self::ASSIGNABLE_ROLES : ['agent', 'accountant', 'viewer'],
         ]);
     }
 
@@ -45,7 +45,7 @@ class TeamController extends Controller
         abort_unless(in_array($actor->role, ['owner', 'admin'], true), 403);
         abort_unless($member->agency_id === $actor->agency_id, 404);
         abort_if($member->id === $actor->id, 422, 'You cannot change your own role here.');
-        abort_if($member->role === 'owner', 403, 'The owner role cannot be changed here.');
+        abort_if($member->role === 'owner' || ($actor->role === 'admin' && $member->role === 'admin'), 403, 'This team member role cannot be changed by your account.');
         $roles = $actor->role === 'owner' ? self::ASSIGNABLE_ROLES : ['agent', 'accountant', 'viewer'];
         $data = $request->validate([
             'role' => ['required', Rule::in($roles)],
