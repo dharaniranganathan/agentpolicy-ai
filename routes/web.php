@@ -44,8 +44,8 @@ Route::middleware(['auth',EnsureAgency::class])->group(function () {
     Route::post('/customers/{customer}/documents',[CustomerDocumentController::class,'store'])->name('customers.documents.store');
     Route::get('/customers/{customer}/documents/{document}/download',[CustomerDocumentController::class,'download'])->name('customers.documents.download');
     Route::delete('/customers/{customer}/documents/{document}',[CustomerDocumentController::class,'destroy'])->name('customers.documents.destroy');
-    Route::get('/customers/{customer}',[CustomerController::class,'show'])->name('customers.show');
     Route::resource('customers',CustomerController::class)->except(['show']);
+    Route::get('/customers/{customer}',[CustomerController::class,'show'])->name('customers.show');
     Route::resource('insurers',InsurerController::class)->except(['show']);
     Route::resource('products',ProductController::class)->except(['show']);
     Route::post('/policies/{policy}/ai-summary',[PolicyAiController::class,'summarize'])->name('policies.ai-summary');
