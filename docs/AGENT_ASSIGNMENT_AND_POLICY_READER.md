@@ -30,7 +30,7 @@ AGENTPOLICY_AI_ENABLED=true
 AGENTPOLICY_AI_API_KEY=your-private-provider-key
 AGENTPOLICY_AI_BASE_URL=https://api.groq.com/openai/v1
 AGENTPOLICY_AI_MODEL=openai/gpt-oss-20b
-AGENTPOLICY_DOCUMENT_AI_MODEL=meta-llama/llama-4-scout-17b-16e-instruct
+AGENTPOLICY_DOCUMENT_AI_MODEL=qwen/qwen3.8-27b
 ```
 
 The document model must support image inputs for image extraction. Change it to a vision-capable model available to your provider account. Never commit API keys or send them in chat.
