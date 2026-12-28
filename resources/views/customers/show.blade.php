@@ -51,7 +51,13 @@
     <h2>Documents ({{ $customer->documents->count() }})</h2>
     <div class="tablewrap"><table><thead><tr><th>Document</th><th>Type</th><th>Policy</th><th>Uploaded</th><th>Size</th><th>Actions</th></tr></thead><tbody>
     @forelse($customer->documents as $document)
-        <tr><td><strong>{{ $document->title }}</strong><div class="muted">{{ $document->original_name }}</div></td><td>{{ ucwords(str_replace('_',' ',$document->category)) }}</td><td>{{ $document->policy?->policy_number ?: '—' }}</td><td>{{ $document->created_at->format('d M Y') }}</td><td>{{ number_format($document->file_size / 1024, 0) }} KB</td><td><div class="actions"><a class="btn small secondary" href="{{ route('customers.documents.download', [$customer,$document]) }}">Download</a><form method="post" action="{{ route('customers.documents.destroy', [$customer,$document]) }}" onsubmit="return confirm('Delete this document?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>
+        <tr><td><strong>{{ $document->title }}</strong><div class="muted">{{ $document->original_name }}</div></td><td>{{ ucwords(str_replace('_',' ',$document->category)) }}</td><td>{{ $document->policy?->policy_number ?: '—' }}</td><td>{{ $document->created_at->format('d M Y') }}</td><td>{{ number_format($document->file_size / 1024, 0) }} KB</td><td><div class="actions"><a class="btn small secondary" href="{{ route('customers.documents.download', [$customer,$document]) }}">Download</a>
+@if(in_array($document->category, ['policy','renewal','proposal'], true) && in_array($document->mime_type, ['application/pdf','image/jpeg','image/png','image/webp'], true))
+<form method="post" action="{{ route('customers.documents.extract', [$customer,$document]) }}" style="max-width:260px">@csrf
+<label style="font-size:11px;font-weight:500"><input type="checkbox" name="ai_consent" value="1" required style="width:auto"> I consent to sending this document to the configured AI provider for extraction.</label>
+<button class="btn small" type="submit">AI extract</button></form>
+@endif
+<form method="post" action="{{ route('customers.documents.destroy', [$customer,$document]) }}" onsubmit="return confirm('Delete this document?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>
     @empty<tr><td colspan="6" class="muted">No documents uploaded yet.</td></tr>@endforelse
     </tbody></table></div>
 </div>
