@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Customer;
-use App\\Models\\User;
-use App\\Services\\EncryptedPrivateFile;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
+use App\Models\Customer;
+use App\Models\User;
+use App\Services\EncryptedPrivateFile;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
