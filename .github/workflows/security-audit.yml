@@ -1,0 +1,33 @@
+name: Dependency security audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'composer.json'
+      - 'composer.lock'
+      - '.github/workflows/security-audit.yml'
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  composer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      # Generate a temporary lockfile without installing packages or running
+      # Laravel lifecycle scripts; audit the resolved lockfile directly.
+      - name: Resolve dependencies without installing
+        run: composer update --no-install --no-interaction --no-scripts
+      - name: Validate Composer manifest and lock
+        run: composer validate --strict
+      - name: Audit dependency advisories
+        run: composer audit --locked --no-interaction
