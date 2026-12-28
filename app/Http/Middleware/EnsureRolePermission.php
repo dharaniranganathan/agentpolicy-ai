@@ -11,10 +11,10 @@ class EnsureRolePermission
     private const ROLES = ['owner', 'admin', 'agent', 'accountant', 'viewer'];
     private const PERMISSIONS = [
         'owner' => ['*'],
-        'admin' => ['dashboard.view', 'customers.*', 'policies.*', 'followups.*', 'insurers.*', 'products.*', 'master-data.view', 'master-data.manage', 'commissions.view', 'commissions.manage', 'payments.view', 'payments.manage', 'accounting.view', 'accounting.manage', 'assistant.use', 'notifications.view', 'team.view', 'team.manage'],
-        'agent' => ['dashboard.view', 'customers.view', 'customers.manage', 'policies.view', 'policies.manage', 'followups.*', 'insurers.view', 'products.view', 'commissions.view', 'payments.view', 'payments.manage', 'assistant.use', 'notifications.view'],
-        'accountant' => ['dashboard.view', 'customers.view', 'policies.view', 'insurers.view', 'products.view', 'commissions.*', 'payments.*', 'accounting.*', 'notifications.view'],
-        'viewer' => ['dashboard.view', 'customers.view', 'policies.view', 'followups.view', 'insurers.view', 'products.view', 'master-data.view', 'commissions.view', 'payments.view', 'accounting.view', 'notifications.view'],
+        'admin' => ['dashboard.view', 'claims.*', 'leads.*', 'messages.*', 'reports.view', 'reports.manage', 'insights.view', 'customers.*', 'policies.*', 'followups.*', 'insurers.*', 'products.*', 'master-data.view', 'master-data.manage', 'commissions.view', 'commissions.manage', 'payments.view', 'payments.manage', 'accounting.view', 'accounting.manage', 'assistant.use', 'notifications.view', 'team.view', 'team.manage'],
+        'agent' => ['dashboard.view', 'claims.view', 'claims.manage', 'leads.*', 'messages.view', 'messages.manage', 'insights.view', 'customers.view', 'customers.manage', 'policies.view', 'policies.manage', 'followups.*', 'insurers.view', 'products.view', 'commissions.view', 'payments.view', 'payments.manage', 'assistant.use', 'notifications.view'],
+        'accountant' => ['dashboard.view', 'reports.*', 'insights.view', 'customers.view', 'policies.view', 'insurers.view', 'products.view', 'commissions.*', 'payments.*', 'accounting.*', 'notifications.view'],
+        'viewer' => ['dashboard.view', 'claims.view', 'leads.view', 'messages.view', 'reports.view', 'insights.view', 'customers.view', 'policies.view', 'followups.view', 'insurers.view', 'products.view', 'master-data.view', 'commissions.view', 'payments.view', 'accounting.view', 'notifications.view'],
     ];
 
     public function handle(Request $request, Closure $next): Response
@@ -32,6 +32,12 @@ class EnsureRolePermission
     {
         if (! $name) return null;
         if ($name === 'dashboard' || $name === 'locale.update') return 'dashboard.view';
+        if ($name === 'customers.portal-account') return 'customers.manage';
+        if (str_starts_with($name, 'claims.')) return $name === 'claims.index' ? 'claims.view' : 'claims.manage';
+        if (str_starts_with($name, 'leads.')) return $name === 'leads.index' ? 'leads.view' : 'leads.manage';
+        if (str_starts_with($name, 'messages.')) return $name === 'messages.index' ? 'messages.view' : 'messages.manage';
+        if (str_starts_with($name, 'commission-payouts.')) return $name === 'commission-payouts.index' ? 'reports.view' : 'reports.manage';
+        if (str_starts_with($name, 'insights.')) return 'insights.view';
         if (str_starts_with($name, 'team.')) return $name === 'team.index' ? 'team.view' : 'team.manage';
         if (str_starts_with($name, 'master-data.')) return $name === 'master-data.import' ? 'master-data.manage' : 'master-data.view';
         if (str_starts_with($name, 'assistant.')) return 'assistant.use';
