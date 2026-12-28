@@ -31,7 +31,7 @@ class BusinessSuiteController extends Controller {
  }
  public function leads(Request $r) {
   $q=$this->agentScope($r,DB::table('sales_leads')->where('agency_id',$this->agency($r)));
-  $leads=$q->orderByRaw("FIELD(stage,'new','contacted','qualified','proposal','won','lost')")->orderByDesc('created_at')->paginate(25);
+  $leads=$q->orderByRaw("CASE stage WHEN 'new' THEN 1 WHEN 'contacted' THEN 2 WHEN 'qualified' THEN 3 WHEN 'proposal' THEN 4 WHEN 'won' THEN 5 ELSE 6 END")->orderByDesc('created_at')->paginate(25);
   $agents=DB::table('users')->where('agency_id',$this->agency($r))->where('role','agent')->where('is_active',true)->get();
   return view('suite.leads',compact('leads','agents'));
  }
@@ -81,7 +81,7 @@ class BusinessSuiteController extends Controller {
  }
  public function payoutStore(Request $r) {
   $agency=$this->agency($r);$d=$r->validate(['commission_entry_id'=>['required','integer',Rule::exists('commission_entries','id')->where('agency_id',$agency)],'amount'=>'required|numeric|min:.01','paid_on'=>'required|date','payment_method'=>['required',Rule::in(['cash','upi','bank_transfer','card','cheque','other'])],'reference'=>'nullable|string|max:120','notes'=>'nullable|string|max:1000']);
-  DB::transaction(function()use($r,$d,$agency){$e=DB::table('commission_entries')->where('agency_id',$agency)->where('id',$d['commission_entry_id'])->lockForUpdate()->first();abort_unless($e,404);$paid=DB::table('commission_payouts')->where('commission_entry_id',$e->id)->sum('amount');abort_if((float)$paid+(float)$d['amount']>(float)$e->expected_amount+.001,422,'Payout exceeds expected commission.');$policy=DB::table('policies')->where('id',$e->policy_id)->first();DB::table('commission_payouts')->insert($d+['agency_id'=>$agency,'agent_id'=>$policy?->assigned_agent_id,'recorded_by'=>$r->user()->id,'created_at'=>now(),'updated_at'=>now()]);});
+  DB::transaction(function()use($r,$d,$agency){$e=DB::table('commission_entries')->where('agency_id',$agency)->where('id',$d['commission_entry_id'])->lockForUpdate()->first();abort_unless($e,404);$paid=DB::table('commission_payouts')->where('commission_entry_id',$e->id)->sum('amount');abort_if((float)$paid+(float)$d['amount']>(float)$e->received_amount+.001,422,'Payout exceeds commission actually received from the insurer.');$policy=DB::table('policies')->where('id',$e->policy_id)->first();DB::table('commission_payouts')->insert($d+['agency_id'=>$agency,'agent_id'=>$policy?->assigned_agent_id,'recorded_by'=>$r->user()->id,'created_at'=>now(),'updated_at'=>now()]);});
   return back()->with('success','Agent payout recorded.');
  }
  public function insights(Request $r) {
