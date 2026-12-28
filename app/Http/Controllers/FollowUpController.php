@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\Customer;
-use App\\Models\\FollowUp;
-use App\\Models\\Policy;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
+use App\Models\Customer;
+use App\Models\FollowUp;
+use App\Models\Policy;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class FollowUpController extends Controller
 {
@@ -69,7 +69,7 @@ class FollowUpController extends Controller
             'due_at' => 'required|date',
         ]);
         if ($r->user()->role === 'agent' && empty($data['customer_id']) && empty($data['policy_id'])) {
-            throw \\Illuminate\\Validation\\ValidationException::withMessages(['customer_id' => 'Choose a customer or policy assigned to you.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['customer_id' => 'Choose a customer or policy assigned to you.']);
         }
         return $data;
     }
