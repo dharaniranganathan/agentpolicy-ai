@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Products')
+@section('content')
+<div class="head"><div><h1>Insurance products</h1><p class="muted">Maintain product catalogue for your insurers.</p></div><a class="btn" href="{{ route('products.create') }}">+ Add product</a></div>
+<div class="card tablewrap"><table><thead><tr><th>Product</th><th>Insurer</th><th>Category</th><th>Actions</th></tr></thead><tbody>@forelse($products as $p)<tr><td><strong>{{ $p->name }}</strong></td><td>{{ $p->insurer->name }}</td><td>{{ $p->category ?: '—' }}</td><td><div class="actions"><a class="btn small secondary" href="{{ route('products.edit',$p) }}">Edit</a><form method="post" action="{{ route('products.destroy',$p) }}" onsubmit="return confirm('Delete this product?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>@empty<tr><td colspan="4" class="muted">No products yet.</td></tr>@endforelse</tbody></table><div class="pagination">{{ $products->links() }}</div></div>
+@endsection
