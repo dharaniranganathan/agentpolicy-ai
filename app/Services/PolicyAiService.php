@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Services;
+namespace App\Services;
 
-use App\\Models\\Policy;
-use Illuminate\\Support\\Facades\\Http;
+use App\Models\Policy;
+use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class PolicyAiService
