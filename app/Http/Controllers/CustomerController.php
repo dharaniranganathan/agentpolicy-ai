@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class CustomerController extends Controller
 {
     public function index(Request $r) {
-        $q = Customer::where('agency_id',$r->user()->agency_id)->withCount('policies');
+        $q = Customer::where('agency_id',$r->user()->agency_id)->withCount('policies');\n        if ($r->user()->role === 'agent') $q->where('assigned_agent_id', $r->user()->id);
         if ($term = $r->string('q')->toString()) $q->where(fn($x) => $x->where('name','like',"%$term%")->orWhere('phone','like',"%$term%"));
         return view('customers.index',['customers'=>$q->latest()->paginate(15)->withQueryString()]);
     }
@@ -32,7 +32,7 @@ class CustomerController extends Controller
         ]);
     }
 
-    public function create() { return view('customers.form',['customer'=>new Customer]); }
+    public function create(Request $r) { return view('customers.form',['customer'=>new Customer, 'agents'=>$this->agents($r)]); }
 
     public function store(Request $r, EncryptedPrivateFile $files) {
         $data=$this->validated($r);
@@ -44,7 +44,7 @@ class CustomerController extends Controller
         return redirect()->route('customers.show',$customer)->with('success','Customer created.');
     }
 
-    public function edit(Request $r, Customer $customer) { $this->own($r,$customer); return view('customers.form',compact('customer')); }
+    public function edit(Request $r, Customer $customer) { $this->own($r,$customer); return view('customers.form',['customer'=>$customer,'agents'=>$this->agents($r)]); }
 
     public function update(Request $r, Customer $customer, EncryptedPrivateFile $files) {
         $this->own($r,$customer);
@@ -69,17 +69,17 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')->with('success','Customer deleted.');
     }
 
-    private function own(Request $r, Customer $c): void { abort_unless($c->agency_id === $r->user()->agency_id,404); }
+    private function own(Request $r, Customer $c): void { abort_unless($c->agency_id === $r->user()->agency_id,404); if ($r->user()->role === 'agent') abort_unless($c->assigned_agent_id === $r->user()->id,404); }\n\n    private function agents(Request $r) { return in_array($r->user()->role, ['owner','admin'], true) ? User::where('agency_id',$r->user()->agency_id)->where('role','agent')->orderBy('name')->get() : collect(); }
 
     private function validated(Request $r): array {
-        return $r->validate([
+        $data = $r->validate([
             'name'=>'required|string|max:150',
             'phone'=>'nullable|string|max:30',
             'email'=>'nullable|email|max:190',
             'date_of_birth'=>'nullable|date',
             'address'=>'nullable|string|max:2000',
             'notes'=>'nullable|string|max:5000',
-            'profile_image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'profile_image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',\n            'assigned_agent_id'=>['nullable','integer',Rule::exists('users','id')->where('agency_id',$r->user()->agency_id)->where('role','agent')],
         ]);
     }
 }
