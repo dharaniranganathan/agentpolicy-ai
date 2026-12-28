@@ -4,7 +4,7 @@
 <div class="head"><div><h1>Good day, {{ auth()->user()->name }}</h1><div class="muted">{{ auth()->user()->agency->name }} · Your insurance business overview</div></div><a class="btn" href="{{ route('policies.create') }}">+ Add policy</a></div>
 <div class="stats">
 <div class="card stat"><span class="muted">Active policies</span><strong>{{ number_format($activePolicies) }}</strong><a href="{{ route('policies.index') }}">View policies</a></div>
-<div class="card stat"><span class="muted">Renewals in next 30 days</span><strong>{{ number_format($renewals->count()) }}</strong><a href="{{ route('policies.index') }}">Review renewals</a></div>
+<div class="card stat"><span class="muted">Renewals in next 30 days</span><strong>{{ number_format($renewalsCount) }}</strong><a href="{{ route('policies.index') }}">Review renewals</a></div>
 <div class="card stat"><span class="muted">Overdue follow-ups</span><strong>{{ number_format($overdueFollowUps) }}</strong><a href="{{ route('followups.index') }}">View tasks</a></div>
 </div>
 <div class="card"><div class="head"><h2>Upcoming renewals</h2><a href="{{ route('policies.index') }}">All policies</a></div>
