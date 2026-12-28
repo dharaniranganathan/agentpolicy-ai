@@ -38,7 +38,10 @@ class VoiceCaptureController extends Controller
             'follow_up_due_at' => ['nullable', 'date', 'after_or_equal:today', 'required_with:follow_up_title'],
         ]);
 
-        $customer = Customer::where('agency_id', $user->agency_id)->findOrFail($data['customer_id']);
+        $customer = Customer::query()
+            ->where('agency_id', $user->agency_id)
+            ->when($user->role === 'agent', fn ($query) => $query->where('assigned_agent_id', $user->id))
+            ->findOrFail($data['customer_id']);
 
         DB::transaction(function () use ($data, $user, $customer) {
             Activity::create([
