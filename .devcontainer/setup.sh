@@ -1,37 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ -f artisan ]; then
-  echo "Laravel application already exists; skipping scaffold."
-  exit 0
+if [ ! -f artisan ]; then
+  echo "Creating Laravel application scaffold..."
+  composer create-project laravel/laravel /tmp/agentpolicy-laravel --prefer-dist
+  # Keep repository-owned files (models, routes, migrations, views) intact.
+  cp -an /tmp/agentpolicy-laravel/. .
 fi
 
-echo "Creating Laravel application scaffold..."
-composer create-project laravel/laravel /tmp/agentpolicy-laravel --prefer-dist
-
-# Copy the Laravel skeleton without overwriting repository-owned setup files.
-cp -an /tmp/agentpolicy-laravel/. .
-
-if [ ! -f .env ]; then
-  cp .env.example .env
-fi
-
+test -f .env || cp .env.example .env
 mkdir -p database
 touch database/database.sqlite
 
-php artisan key:generate
-
-# Configure SQLite for a zero-cost local development database.
-if grep -q '^DB_CONNECTION=' .env; then
+if ! grep -q '^DB_CONNECTION=sqlite' .env; then
   sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
-else
-  printf '\nDB_CONNECTION=sqlite\n' >> .env
+fi
+sed -i '/^DB_DATABASE=/d' .env
+
+if ! grep -q '^APP_KEY=base64:' .env; then
+  php artisan key:generate
 fi
 
-if grep -q '^DB_DATABASE=' .env; then
-  sed -i '/^DB_DATABASE=/d' .env
-fi
-
+composer install --no-interaction --prefer-dist
+php artisan optimize:clear
 php artisan migrate --force
 
-echo "Laravel bootstrap complete. Run: php artisan serve --host=0.0.0.0"
+echo
+echo "AgentPolicy AI is ready."
+echo "Start the app with: php artisan serve --host=0.0.0.0"
