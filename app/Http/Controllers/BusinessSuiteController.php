@@ -102,6 +102,7 @@ class BusinessSuiteController extends Controller {
  public function portalAccount(Request $r,int $customer) {
   $c=DB::table('customers')->where('id',$customer)->where('agency_id',$this->agency($r))->first();abort_unless($c,404);
   $d=$r->validate(['email'=>'required|email|max:190','password'=>'required|string|min:12|confirmed']);
+  abort_if(DB::table('customer_portal_accounts')->where('email',$d['email'])->where('customer_id','!=',$customer)->exists(),422,'That portal email is already used by another customer.');
   DB::table('customer_portal_accounts')->updateOrInsert(['customer_id'=>$customer],['email'=>$d['email'],'password'=>Hash::make($d['password']),'is_active'=>true,'updated_at'=>now(),'created_at'=>now()]);
   return back()->with('success','Customer portal account created/updated. Share credentials securely outside the app.');
  }
