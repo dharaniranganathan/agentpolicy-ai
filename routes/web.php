@@ -54,7 +54,7 @@ Route::middleware(['auth',EnsureAgency::class,EnsureRolePermission::class])->gro
 
     Route::get('/customers/{customer}/avatar',[CustomerController::class,'avatar'])->name('customers.avatar');
     Route::post('/customers/{customer}/documents',[CustomerDocumentController::class,'store'])->name('customers.documents.store');
-    Route::get('/customers/{customer}/documents/{document}/download',[CustomerDocumentController::class,'download'])->name('customers.documents.download');
+    Route::get('/customers/{customer}/documents/{document}/download',[CustomerDocumentController::class,'download'])->name('customers.documents.download');\n    Route::post('/customers/{customer}/documents/{document}/extract',[CustomerDocumentController::class,'extract'])->middleware('throttle:5,1')->name('customers.documents.extract');
     Route::delete('/customers/{customer}/documents/{document}',[CustomerDocumentController::class,'destroy'])->name('customers.documents.destroy');
     Route::resource('customers',CustomerController::class)->except(['show']);
     Route::get('/customers/{customer}',[CustomerController::class,'show'])->name('customers.show');
