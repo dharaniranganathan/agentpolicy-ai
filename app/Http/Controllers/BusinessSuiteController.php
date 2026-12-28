@@ -64,7 +64,7 @@ class BusinessSuiteController extends Controller {
   try {
    if($d['channel']==='whatsapp') {
     $token=config('agentpolicy.whatsapp_token');$phone=config('agentpolicy.whatsapp_phone_number_id');abort_if(!$token||!$phone,503,'WhatsApp provider not configured.');
-    $res=Http::withToken($token)->post('https://graph.facebook.com/v21.0/'.$phone.'/messages',['messaging_product'=>'whatsapp','to'=>preg_replace('/\D+/','',$d['recipient']),'type'=>'text','text'=>['body'=>$d['body']]])->throw()->json();$providerId=data_get($res,'messages.0.id');
+    $res=Http::withToken($token)->post('https://graph.facebook.com/'.config('agentpolicy.whatsapp_api_version').'/'.$phone.'/messages',['messaging_product'=>'whatsapp','to'=>preg_replace('/\D+/','',$d['recipient']),'type'=>'text','text'=>['body'=>$d['body']]])->throw()->json();$providerId=data_get($res,'messages.0.id');
    } else {
     $sid=config('agentpolicy.twilio_sid');$token=config('agentpolicy.twilio_token');$from=config('agentpolicy.twilio_from');abort_if(!$sid||!$token||!$from,503,'SMS provider not configured.');
     $res=Http::asForm()->withBasicAuth($sid,$token)->post('https://api.twilio.com/2010-04-01/Accounts/'.$sid.'/Messages.json',['From'=>$from,'To'=>$d['recipient'],'Body'=>$d['body']])->throw()->json();$providerId=data_get($res,'sid');
