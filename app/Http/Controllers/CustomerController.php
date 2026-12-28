@@ -75,6 +75,7 @@ class CustomerController extends Controller
         $image = $data['profile_image'] ?? null;
         unset($data['profile_image']);
         $customer->update($data);
+        $customer->policies()->update(['assigned_agent_id' => $customer->assigned_agent_id]);
         if ($image) {
             $newPath = $files->store($image, 'customer-profiles/' . $r->user()->agency_id);
             if ($customer->profile_image_path) {
