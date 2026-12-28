@@ -56,3 +56,20 @@ See [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) for the 4–5 minut
 
 ## Current status and limitations
 This is an MVP foundation, not yet production-ready. The financial sprint now includes a multi-instalment premium collection ledger, commission rules and reconciliation, and an agency income/expense cashbook. It still needs a full end-to-end browser run in Codespaces, complete Tamil translation of every screen, automated scheduled reminders and customer/agent notifications, secure policy-document upload, role/permission management, deeper accounting controls and reports, subscription billing, deployment hardening, production backup/monitoring, and a formal privacy/security review. No insurer APIs, payment gateway, email or WhatsApp delivery provider is integrated yet. Do not use real customer data until production controls are reviewed. No insurer APIs or premium payment gateway are integrated.
+
+
+## Load fictional demo data
+
+After the application is installed and migrations have run, create a ready-to-explore demo workspace:
+
+```bash
+php artisan db:seed
+```
+
+Demo sign-in:
+- Email: `demo@agentpolicy.test`
+- Password: `AgentPolicy@123`
+
+The seeder creates a fictional agency, one demo agent, six customers, three insurers, three products, six policies, premium dues and sample receipts, commission rules and entries, follow-ups, and cashbook transactions. Renewal dates include 30-day, 7-day and 1-day examples so the reminder workflow can be explored. All names, contact details, policy numbers, receipts and transactions are synthetic test data.
+
+The seeder is designed to be repeatable and updates its own demo records rather than creating a fresh duplicate set on every run. Do not use these demo credentials in production, and never enter real customer data into a public demo environment.
