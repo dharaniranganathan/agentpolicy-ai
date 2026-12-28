@@ -15,6 +15,19 @@ A responsive insurance-agent CRM starter for independent agents and small agenci
 - English/Tamil language preference with translated primary navigation.
 - Optional, consent-based AI policy summary. The AI integration is disabled until configured and deliberately excludes customer identity, policy number and free-text notes from its prompt.
 
+## Complete business suite
+
+The current feature branch adds:
+- Claims register and claim-status workflow.
+- Sales pipeline and lead-to-customer conversion.
+- Consent-confirmed WhatsApp Cloud API and Twilio SMS dispatch with message history.
+- Agent commission payout ledger and payout limits based on insurer commission actually received.
+- Separate customer portal for policy/document access and service requests.
+- Agency business intelligence with aggregate KPIs, collection trends and opt-in AI summaries.
+- Staff service-request queue for customer portal submissions.
+
+See [docs/COMPLETE_BUSINESS_SUITE.md](docs/COMPLETE_BUSINESS_SUITE.md) for setup, provider configuration and security notes.
+
 ## Run in GitHub Codespaces (Android-friendly)
 1. Open this repository and choose **Code → Codespaces → Create codespace on main**.
 2. Wait for the devcontainer to build. It runs `.devcontainer/setup.sh`, which scaffolds Laravel, installs Composer dependencies, configures SQLite and runs migrations.
