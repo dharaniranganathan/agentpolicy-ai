@@ -3,7 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;\nuse Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Policy extends Model
 {
@@ -12,5 +13,6 @@ class Policy extends Model
     public function agency(): BelongsTo { return $this->belongsTo(Agency::class); }
     public function customer(): BelongsTo { return $this->belongsTo(Customer::class); }
     public function insurer(): BelongsTo { return $this->belongsTo(Insurer::class); }
-    public function product(): BelongsTo { return $this->belongsTo(Product::class); }\n    public function premiumPayments(): HasMany { return $this->hasMany(PremiumPayment::class); }
+    public function product(): BelongsTo { return $this->belongsTo(Product::class); }
+    public function premiumPayments(): HasMany { return $this->hasMany(PremiumPayment::class); }
 }
