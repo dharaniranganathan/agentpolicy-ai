@@ -23,13 +23,11 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
-      # This repository does not commit composer.lock. Resolve dependencies
-      # without running Laravel lifecycle scripts: the audit job does not
-      # install the application, and lifecycle scripts require the artisan
-      # executable which is not needed to inspect package advisories.
+      # Generate a temporary lockfile without installing packages or running
+      # Laravel lifecycle scripts; audit the resolved lockfile directly.
       - name: Resolve dependencies without installing
         run: composer update --no-install --no-interaction --no-scripts
       - name: Validate Composer manifest and lock
         run: composer validate --strict
       - name: Audit dependency advisories
-        run: composer audit --no-interaction
+        run: composer audit --locked --no-interaction
