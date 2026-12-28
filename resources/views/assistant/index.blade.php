@@ -8,7 +8,7 @@
         <h1>{{ auth()->user()->locale === 'ta' ? 'AI காப்பீட்டு உதவியாளர்' : 'AI Insurance Assistant' }}</h1>
         <p class="muted">{{ auth()->user()->locale === 'ta' ? 'உங்கள் நிறுவனத்தின் மொத்த வணிகத் தரவைப் பயன்படுத்தி கேள்விகள் கேளுங்கள்.' : 'Ask questions about your agency operations using aggregate CRM figures.' }}</p>
     </div>
-    <span class="badge">AI · {{ config('agentpolicy.ai_enabled') ? 'Enabled' : 'Disabled' }}</span>
+    <span class="badge">AI · {{ config('agentpolicy.ai_enabled') && filled(config('agentpolicy.ai_api_key')) ? 'Configured' : 'Not configured' }}</span>
 </div>
 
 <div class="card">
