@@ -12,7 +12,7 @@
 <a class="brand" href="{{ route('dashboard') }}">AgentPolicy <span style="color:#8fc2ff">AI</span></a>
 @if(auth()->check())
 <nav class="nav">
-<a href="{{ route('dashboard') }}">{{ __('ui.dashboard') }}</a><a href="{{ route('customers.index') }}">{{ __('ui.customers') }}</a><a href="{{ route('policies.index') }}">{{ __('ui.policies') }}</a><a href="{{ route('payments.index') }}">{{ __('ui.payments') }}</a><a href="{{ route('insurers.index') }}">{{ __('ui.insurers') }}</a><a href="{{ route('products.index') }}">{{ __('ui.products') }}</a><a href="{{ route('followups.index') }}">{{ __('ui.followups') }}</a>
+<a href="{{ route('dashboard') }}">{{ __('ui.dashboard') }}</a><a href="{{ route('customers.index') }}">{{ __('ui.customers') }}</a><a href="{{ route('policies.index') }}">{{ __('ui.policies') }}</a><a href="{{ route('payments.index') }}">{{ __('ui.payments') }}</a><a href="{{ route('commissions.index') }}">Commissions</a><a href="{{ route('insurers.index') }}">{{ __('ui.insurers') }}</a><a href="{{ route('products.index') }}">{{ __('ui.products') }}</a><a href="{{ route('followups.index') }}">{{ __('ui.followups') }}</a>
 <form method="post" action="{{ route('locale.update', auth()->user()->locale === 'ta' ? 'en' : 'ta') }}">@csrf<button type="submit">{{ auth()->user()->locale === 'ta' ? 'English' : 'தமிழ்' }}</button></form>
 <form method="post" action="{{ route('logout') }}">@csrf<button type="submit">{{ __('ui.sign_out') }}</button></form>
 </nav>
