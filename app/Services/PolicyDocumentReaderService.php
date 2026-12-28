@@ -22,7 +22,10 @@ class PolicyDocumentReaderService
             ];
         } elseif ($mimeType === 'application/pdf') {
             $text = $this->extractPdfText($contents);
-            $promptContent = $this->prompt() . "\n\nDocument text (untrusted):\n" . mb_substr($text, 0, 18000);
+            $promptContent = $this->prompt() . "
+
+Document text (untrusted):
+" . mb_substr($text, 0, 18000);
         } else {
             throw new RuntimeException('AI extraction currently supports JPG, PNG, WEBP images and text-based PDF files only.');
         }
@@ -37,7 +40,8 @@ class PolicyDocumentReaderService
                     ['role' => 'user', 'content' => $promptContent],
                 ],
                 'temperature' => 0,
-                'max_tokens' => 900,\n                'response_format' => ['type' => 'json_object'],
+                'max_tokens' => 900,
+                'response_format' => ['type' => 'json_object'],
             ])
             ->throw();
 
