@@ -1,10 +1,10 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\FollowUp;
-use App\\Models\\Policy;
-use Illuminate\\Http\\Request;
+use App\Models\FollowUp;
+use App\Models\Policy;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
