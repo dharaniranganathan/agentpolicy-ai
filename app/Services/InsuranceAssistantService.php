@@ -47,7 +47,11 @@ class InsuranceAssistantService
             'expected_commission_total' => round($expectedCommission, 2),
             'received_commission_total' => round($receivedCommission, 2),
             'outstanding_commission_total' => round(max(0, $expectedCommission - $receivedCommission), 2),
-            'open_follow_ups' => FollowUp::query()->where('agency_id', $agencyId)->whereNull('completed_at')->count(),\n            'open_claims' => DB::table('claim_cases')->where('agency_id', $agencyId)->whereNotIn('status', ['settled', 'rejected'])->count(),\n            'open_sales_leads' => DB::table('sales_leads')->where('agency_id', $agencyId)->whereNotIn('stage', ['won', 'lost'])->count(),\n            'open_customer_service_requests' => DB::table('customer_service_requests')->where('agency_id', $agencyId)->whereIn('status', ['open', 'in_progress'])->count(),\n            'agent_commission_payouts_this_month' => (float) DB::table('commission_payouts')->where('agency_id', $agencyId)->whereBetween('paid_on', [$monthStart->toDateString(), $monthEnd->toDateString()])->sum('amount'),
+            'open_follow_ups' => FollowUp::query()->where('agency_id', $agencyId)->whereNull('completed_at')->count(),
+            'open_claims' => DB::table('claim_cases')->where('agency_id', $agencyId)->whereNotIn('status', ['settled', 'rejected'])->count(),
+            'open_sales_leads' => DB::table('sales_leads')->where('agency_id', $agencyId)->whereNotIn('stage', ['won', 'lost'])->count(),
+            'open_customer_service_requests' => DB::table('customer_service_requests')->where('agency_id', $agencyId)->whereIn('status', ['open', 'in_progress'])->count(),
+            'agent_commission_payouts_this_month' => (float) DB::table('commission_payouts')->where('agency_id', $agencyId)->whereBetween('paid_on', [$monthStart->toDateString(), $monthEnd->toDateString()])->sum('amount'),
             'overdue_follow_ups' => FollowUp::query()->where('agency_id', $agencyId)
                 ->whereNull('completed_at')->where('due_at', '<', now())->count(),
             'cashbook_income_this_month' => (float) CashbookEntry::query()->where('agency_id', $agencyId)
