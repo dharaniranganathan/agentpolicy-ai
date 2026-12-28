@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [ ! -f artisan ]; then
   echo "Creating Laravel application scaffold..."
-  composer create-project laravel/laravel /tmp/agentpolicy-laravel --prefer-dist
+  composer create-project laravel/laravel:^12.0 /tmp/agentpolicy-laravel --prefer-dist
   # Keep repository-owned files (models, routes, migrations, views) intact.
   cp -an /tmp/agentpolicy-laravel/. .
 fi
