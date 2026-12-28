@@ -53,6 +53,11 @@ class VoiceCaptureTest extends TestCase
             'customer_id' => $customer->id,
             'title' => 'Call Ravi about health plan',
         ]);
+
+        $this->actingAs($user)->get(route('customers.show', $customer))
+            ->assertOk()
+            ->assertSee('Customer activity timeline')
+            ->assertSee('Transcript: Met Ravi today and discussed family health insurance.');
     }
 
     public function test_voice_note_rejects_customer_from_another_agency(): void
