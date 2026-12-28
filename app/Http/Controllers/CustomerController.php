@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\\Http\\Controllers;
 
-use App\Models\Customer;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\\Models\\Customer;
+use App\\Services\\EncryptedPrivateFile;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Facades\\Storage;
 
 class CustomerController extends Controller
 {
@@ -20,10 +21,13 @@ class CustomerController extends Controller
         return view('customers.show',compact('customer'));
     }
 
-    public function avatar(Request $r, Customer $customer) {
+    public function avatar(Request $r, Customer $customer, EncryptedPrivateFile $files) {
         $this->own($r,$customer);
-        abort_unless($customer->profile_image_path && Storage::disk('local')->exists($customer->profile_image_path),404);
-        return response()->file(Storage::disk('local')->path($customer->profile_image_path), [
+        abort_unless($customer->profile_image_path && $files->exists($customer->profile_image_path),404);
+        $payload = $files->read($customer->profile_image_path);
+
+        return response($payload['contents'], 200, [
+            'Content-Type' => $payload['mime_type'],
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',
         ]);
@@ -31,37 +35,37 @@ class CustomerController extends Controller
 
     public function create() { return view('customers.form',['customer'=>new Customer]); }
 
-    public function store(Request $r) {
+    public function store(Request $r, EncryptedPrivateFile $files) {
         $data=$this->validated($r);
         $image=$data['profile_image'] ?? null;
         unset($data['profile_image']);
         $data['agency_id']=$r->user()->agency_id;
         $customer=Customer::create($data);
-        if ($image) $customer->update(['profile_image_path'=>$image->store('customer-profiles/'.$r->user()->agency_id,'local')]);
+        if ($image) $customer->update(['profile_image_path'=>$files->store($image,'customer-profiles/'.$r->user()->agency_id)]);
         return redirect()->route('customers.show',$customer)->with('success','Customer created.');
     }
 
     public function edit(Request $r, Customer $customer) { $this->own($r,$customer); return view('customers.form',compact('customer')); }
 
-    public function update(Request $r, Customer $customer) {
+    public function update(Request $r, Customer $customer, EncryptedPrivateFile $files) {
         $this->own($r,$customer);
         $data=$this->validated($r);
         $image=$data['profile_image'] ?? null;
         unset($data['profile_image']);
         $customer->update($data);
         if ($image) {
-            $newPath=$image->store('customer-profiles/'.$r->user()->agency_id,'local');
-            if ($customer->profile_image_path) Storage::disk('local')->delete($customer->profile_image_path);
+            $newPath=$files->store($image,'customer-profiles/'.$r->user()->agency_id);
+            if ($customer->profile_image_path) $files->delete($customer->profile_image_path);
             $customer->update(['profile_image_path'=>$newPath]);
         }
         return redirect()->route('customers.show',$customer)->with('success','Customer updated.');
     }
 
-    public function destroy(Request $r, Customer $customer) {
+    public function destroy(Request $r, Customer $customer, EncryptedPrivateFile $files) {
         $this->own($r,$customer);
         abort_if($customer->policies()->exists(),422,'Move or remove this customer’s policies before deleting the customer.');
-        foreach ($customer->documents as $document) Storage::disk('local')->delete($document->file_path);
-        if ($customer->profile_image_path) Storage::disk('local')->delete($customer->profile_image_path);
+        foreach ($customer->documents as $document) $files->delete($document->file_path);
+        if ($customer->profile_image_path) $files->delete($customer->profile_image_path);
         $customer->delete();
         return redirect()->route('customers.index')->with('success','Customer deleted.');
     }
