@@ -7,7 +7,9 @@ A responsive insurance-agent CRM starter for independent agents and small agenci
 - Agency-scoped customer records.
 - Insurer and insurance-product catalogue.
 - Policy records and renewal dates.
-- Premium due schedule and payment receipt tracking.
+- Premium due schedule with separate multi-instalment collection transactions and receipt history.
+- Commission rules by product, insurer or agency default, expected commission calculation and partial receipt reconciliation.
+- Agency income and expense cashbook with audit events and monthly totals.
 - Follow-up task creation and completion.
 - Dashboard for active policies, upcoming renewals and overdue follow-ups.
 - English/Tamil language preference with translated primary navigation.
@@ -48,5 +50,9 @@ Each summary requires the agent to tick an explicit consent checkbox. Only limit
 - AI is disabled by default and requires per-request consent.
 - Do not upload identity documents or real customer records to a development Codespace. Use synthetic test data until production security, backups, privacy notices, retention, access controls and deployment are reviewed.
 
+## Product demo
+
+See [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) for the 4–5 minute screen-recording storyboard and privacy checklist. It is a recording plan, not a captured video. Record the actual running application after the Codespaces end-to-end check using synthetic data only.
+
 ## Current status and limitations
-This is an MVP foundation, not yet production-ready. It still needs full end-to-end execution in Codespaces, automated test verification, complete Tamil translation of every screen, automated scheduled reminders/email/SMS, secure policy-document upload, role/permission management, audit event coverage, deployment hardening and a formal privacy/security review. No insurer APIs or premium payment gateway are integrated.
+This is an MVP foundation, not yet production-ready. The financial sprint now includes a multi-instalment premium collection ledger, commission rules and reconciliation, and an agency income/expense cashbook. It still needs a full end-to-end browser run in Codespaces, complete Tamil translation of every screen, automated scheduled reminders and customer/agent notifications, secure policy-document upload, role/permission management, deeper accounting controls and reports, subscription billing, deployment hardening, production backup/monitoring, and a formal privacy/security review. No insurer APIs, payment gateway, email or WhatsApp delivery provider is integrated yet. Do not use real customer data until production controls are reviewed. No insurer APIs or premium payment gateway are integrated.
