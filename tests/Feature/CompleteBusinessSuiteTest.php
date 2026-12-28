@@ -30,7 +30,7 @@ class CompleteBusinessSuiteTest extends TestCase {
   $this->post(route('portal.login.store'),['email'=>'portal@example.test','password'=>'customer-password'])->assertRedirect(route('portal.home'));
   $this->get(route('portal.home'))->assertOk()->assertSee('Portal Customer');
   $this->post(route('portal.requests.store'),['request_type'=>'renewal','subject'=>'Renewal support','description'=>'Please contact me.'])->assertRedirect();
-  $this->assertDatabaseHas('customer_service_requests',['customer_id'=>$c->id,'agency_id'=>$a->id]);
+  $this->assertDatabaseHas('customer_service_requests',['customer_id'=>$c->id,'agency_id'=>$a->id]);\n  $this->post(route('portal.password.change'),['current_password'=>'customer-password','password'=>'new-customer-password','password_confirmation'=>'new-customer-password'])->assertRedirect();\n  $this->assertTrue(\\Illuminate\\Support\\Facades\\Hash::check('new-customer-password',DB::table('customer_portal_accounts')->where('customer_id',$c->id)->value('password')));
  }
  public function test_agent_cannot_view_another_agents_claims(): void {
   [$a,$owner]=$this->owner('scope');$agentA=User::create(['agency_id'=>$a->id,'name'=>'Agent A','email'=>'agentA@example.test','password'=>'password-password','role'=>'agent','locale'=>'en','is_active'=>true]);$agentB=User::create(['agency_id'=>$a->id,'name'=>'Agent B','email'=>'agentB@example.test','password'=>'password-password','role'=>'agent','locale'=>'en','is_active'=>true]);$c=Customer::create(['agency_id'=>$a->id,'assigned_agent_id'=>$agentB->id,'name'=>'B Customer']);
