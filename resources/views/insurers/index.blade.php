@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Insurers')
+@section('content')
+<div class="head"><div><h1>Insurers</h1><p class="muted">Insurance companies used by your agency.</p></div><a class="btn" href="{{ route('insurers.create') }}">+ Add insurer</a></div>
+<div class="card tablewrap"><table><thead><tr><th>Insurer</th><th>Phone</th><th>Email</th><th>Products</th><th>Actions</th></tr></thead><tbody>@forelse($insurers as $i)<tr><td><strong>{{ $i->name }}</strong></td><td>{{ $i->phone ?: '—' }}</td><td>{{ $i->email ?: '—' }}</td><td>{{ $i->products_count }}</td><td><div class="actions"><a class="btn small secondary" href="{{ route('insurers.edit',$i) }}">Edit</a><form method="post" action="{{ route('insurers.destroy',$i) }}" onsubmit="return confirm('Delete this insurer?')">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>@empty<tr><td colspan="5" class="muted">No insurers added yet.</td></tr>@endforelse</tbody></table><div class="pagination">{{ $insurers->links() }}</div></div>
+@endsection
