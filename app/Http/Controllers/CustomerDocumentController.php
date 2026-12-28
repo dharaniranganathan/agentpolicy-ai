@@ -63,11 +63,17 @@ class CustomerDocumentController extends Controller
         abort_unless($files->exists($document->file_path), 404);
 
         $payload = $files->read($document->file_path);
-        $fields = $reader->extract($document, $payload['contents'], $payload['mime_type']);
-
-        return back()->with('success', 'AI extraction complete. Review every field before saving a policy.')
-            ->with('policy_extraction', $fields)
-            ->with('policy_extraction_document', $document->title);
+        try {
+            $fields = $reader->extract($document, $payload['contents'], $payload['mime_type']);
+            return back()->with('success', 'AI extraction complete. Review every field before saving a policy.')
+                ->with('policy_extraction', $fields)
+                ->with('policy_extraction_document', $document->title);
+        } catch (RuntimeException $exception) {
+            return back()->withErrors(['document_ai' => $exception->getMessage()]);
+        } catch (Throwable $exception) {
+            report($exception);
+            return back()->withErrors(['document_ai' => 'AI extraction failed. Check the model configuration and try again.']);
+        }
     }
 
     public function destroy(Request $request, Customer $customer, CustomerDocument $document, EncryptedPrivateFile $files)
