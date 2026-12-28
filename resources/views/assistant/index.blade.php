@@ -28,6 +28,8 @@
             <label for="question">{{ auth()->user()->locale === 'ta' ? 'உங்கள் கேள்வி' : 'Your question' }}</label>
             <textarea id="question" name="question" maxlength="1000" required placeholder="Example: What should I focus on this week?">{{ old('question') }}</textarea>
             <p class="muted">Do not enter customer names, phone numbers, policy numbers or other personal information.</p>
+            <p class="muted">When you ask a question, the question and agency-level aggregate figures are sent to the AI provider configured by your administrator. CRM customer records and policy identifiers are not automatically shared.</p>
+            <label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input style="width:auto;margin-top:3px" type="checkbox" name="ai_consent" value="1" required> I understand and agree to send my question and aggregate business figures to the configured AI provider.</label>
         </div>
         <button class="btn" type="submit">{{ auth()->user()->locale === 'ta' ? 'கேள்வி கேள்' : 'Ask AgentPolicy AI' }}</button>
     </form>
