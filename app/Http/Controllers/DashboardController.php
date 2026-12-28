@@ -1,13 +1,14 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\CashbookEntry;
-use App\\Models\\CollectionTransaction;
-use App\\Models\\CommissionEntry;
-use App\\Models\\FollowUp;
-use App\\Models\\Policy;
-use Illuminate\\Http\\Request;
+use App\Models\CashbookEntry;
+use App\Models\CollectionTransaction;
+use App\Models\CommissionEntry;
+use App\Models\Customer;
+use App\Models\FollowUp;
+use App\Models\Policy;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
@@ -37,7 +38,7 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'activePolicies' => Policy::where('agency_id', $agencyId)->where('status', 'active')->count(),
-            'totalCustomers' => \\App\\Models\\Customer::where('agency_id', $agencyId)->count(),
+            'totalCustomers' => Customer::where('agency_id', $agencyId)->count(),
             'renewalsCount' => Policy::where('agency_id', $agencyId)->whereBetween('renewal_date', [$today, $today->copy()->addDays(30)])->count(),
             'renewals' => Policy::with(['customer', 'insurer'])->where('agency_id', $agencyId)->whereBetween('renewal_date', [$today, $today->copy()->addDays(30)])->orderBy('renewal_date')->limit(6)->get(),
             'overdueFollowUps' => FollowUp::where('agency_id', $agencyId)->whereNull('completed_at')->where('due_at', '<', now())->count(),
