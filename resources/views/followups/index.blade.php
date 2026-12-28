@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Follow-ups')
+@section('content')
+<div class="head"><div><h1>Follow-ups</h1><p class="muted">Keep track of customer calls and renewal reminders.</p></div><a class="btn" href="{{ route('followups.create') }}">+ Add follow-up</a></div>
+<div class="card tablewrap"><table><thead><tr><th>Task</th><th>Customer</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead><tbody>@forelse($followUps as $f)<tr><td><strong>{{ $f->title }}</strong><br><span class="muted">{{ $f->description }}</span></td><td>{{ $f->customer?->name ?: '—' }}</td><td>{{ $f->due_at->format('d M Y, h:i A') }}</td><td><span class="badge">{{ $f->completed_at ? 'Completed' : ($f->due_at->isPast() ? 'Overdue' : 'Pending') }}</span></td><td><div class="actions"><form method="post" action="{{ route('followups.complete',$f) }}">@csrf<button class="btn small secondary">{{ $f->completed_at ? 'Reopen' : 'Complete' }}</button></form><a class="btn small secondary" href="{{ route('followups.edit',$f) }}">Edit</a><form method="post" action="{{ route('followups.destroy',$f) }}">@csrf @method('DELETE')<button class="btn small danger">Delete</button></form></div></td></tr>@empty<tr><td colspan="5" class="muted">No follow-ups yet.</td></tr>@endforelse</tbody></table><div class="pagination">{{ $followUps->links() }}</div></div>
+@endsection
