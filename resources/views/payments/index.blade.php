@@ -1,0 +1,10 @@
+@extends('layouts.app')
+@section('title','Premium payments')
+@section('content')
+<div class="head"><div><h1>Premium payments</h1><p class="muted">Record premium dues and payment receipts.</p></div></div>
+<div class="card"><h2>Add premium due</h2><form method="post" action="{{ route('payments.store') }}">@csrf
+<div class="grid2"><div class="field"><label>Policy *</label><select name="policy_id" required><option value="">Select policy</option>@foreach($policies as $p)<option value="{{ $p->id }}">{{ $p->policy_number }} — {{ $p->customer->name }}</option>@endforeach</select></div><div class="field"><label>Amount due (₹) *</label><input type="number" name="amount_due" min="0.01" step="0.01" required></div><div class="field"><label>Due date *</label><input type="date" name="due_date" required></div><div class="field"><label>Notes</label><input name="notes" maxlength="2000"></div></div><button class="btn">Add due</button></form></div>
+<div class="card tablewrap"><h2>Payment schedule</h2><table><thead><tr><th>Policy / customer</th><th>Due date</th><th>Due</th><th>Paid</th><th>Status</th><th>Record receipt</th></tr></thead><tbody>
+@forelse($payments as $p)<tr><td>{{ $p->policy->policy_number }}<br><span class="muted">{{ $p->policy->customer->name }}</span></td><td>{{ $p->due_date->format('d M Y') }}</td><td>₹{{ number_format((float)$p->amount_due,2) }}</td><td>₹{{ number_format((float)$p->paid_amount,2) }}</td><td><span class="badge">{{ ucfirst($p->status) }}</span></td><td>@if($p->status!=='paid')<form method="post" action="{{ route('payments.mark-paid',$p) }}" class="actions">@csrf<input style="max-width:105px" type="number" name="paid_amount" step="0.01" min="0" value="{{ $p->amount_due }}" required><input style="max-width:110px" name="reference" placeholder="Reference"><button class="btn small">Mark paid</button></form>@else{{ $p->paid_at?->format('d M Y') }} @endif</td></tr>@empty<tr><td colspan="6" class="muted">No premium due items recorded.</td></tr>@endforelse
+</tbody></table><div class="pagination">{{ $payments->links() }}</div></div>
+@endsection
