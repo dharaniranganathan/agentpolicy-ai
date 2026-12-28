@@ -37,7 +37,7 @@ class PolicyDocumentReaderService
                     ['role' => 'user', 'content' => $promptContent],
                 ],
                 'temperature' => 0,
-                'max_tokens' => 900,
+                'max_tokens' => 900,\n                'response_format' => ['type' => 'json_object'],
             ])
             ->throw();
 
