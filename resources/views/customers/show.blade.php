@@ -36,6 +36,20 @@
 @endif
 
 <div class="card" style="margin-bottom:18px">
+<div class="card" style="margin-bottom:18px">
+    <h2>Customer self-service portal</h2>
+    <p class="muted">Create or reset this customer's separate portal login. Share the temporary password securely outside the app.</p>
+    <form method="post" action="{{ route('customers.portal-account', $customer) }}">@csrf
+        <div class="grid2">
+            <div class="field"><label>Portal email</label><input type="email" name="email" value="{{ old('email', $customer->email) }}" required maxlength="190"></div>
+            <div class="field"><label>Temporary password (12+ characters)</label><input type="password" name="password" required minlength="12"></div>
+            <div class="field"><label>Confirm password</label><input type="password" name="password_confirmation" required minlength="12"></div>
+        </div>
+        <button class="btn">Create / reset portal access</button>
+        <a href="{{ route('portal.login') }}" style="margin-left:10px">Customer portal login</a>
+    </form>
+</div>
+
     <h2>Insurance policies</h2>
     <div class="tablewrap"><table><thead><tr><th>Policy number</th><th>Insurer</th><th>Premium</th><th>Renewal</th><th>Status</th></tr></thead><tbody>
     @forelse($customer->policies as $policy)
