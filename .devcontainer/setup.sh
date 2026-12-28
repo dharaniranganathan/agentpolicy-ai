@@ -21,7 +21,14 @@ if ! grep -q '^APP_KEY=base64:' .env; then
   php artisan key:generate
 fi
 
-composer install --no-interaction --prefer-dist
+# The Laravel scaffold may have supplied a lock file for its own default
+# dependencies. Resolve this repository's composer.json before installing.
+if [ -f composer.lock ]; then
+  composer update --no-interaction --prefer-dist
+else
+  composer install --no-interaction --prefer-dist
+fi
+
 php artisan optimize:clear
 php artisan migrate --force
 
